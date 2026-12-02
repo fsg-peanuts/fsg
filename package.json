@@ -18,7 +18,8 @@
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "images:report": "node scripts/image-move-report.mjs",
-    "images:variants": "node scripts/make-variants.mjs"
+    "images:variants": "node scripts/make-variants.mjs",
+    "postbuild": "node scripts/build-sw.mjs"
   },
   "dependencies": {
     "@fontsource-variable/manrope": "^5.2.0",

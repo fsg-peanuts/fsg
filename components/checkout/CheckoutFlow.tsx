@@ -6,6 +6,7 @@ import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { OrderSummary } from '@/components/checkout/OrderSummary';
 import { useBag } from '@/components/providers/BagProvider';
 import { buttonClass } from '@/components/ui/Button';
+import { ReorderPrompt } from '@/components/commerce/ReorderPrompt';
 import { EmptyState } from '@/components/ui/EmptyState';
 import { SelectField, TextArea, TextField } from '@/components/ui/Field';
 import { Skeleton } from '@/components/ui/Skeleton';
@@ -35,7 +36,12 @@ export function CheckoutFlow() {
 
   if (!hydrated) return <div className="grid gap-10 lg:grid-cols-12" role="status" aria-label="Loading checkout"><Skeleton className="h-96 lg:col-span-7" /><Skeleton className="h-72 lg:col-span-5" /></div>;
   if (summary.lines.length === 0) {
-    return <EmptyState title="Your bag is empty" action={<Link href="/shop/" className={buttonClass('primary')}>Shop the collection</Link>}>Add something to your bag before you check out.</EmptyState>;
+    return (
+      <>
+        <EmptyState title="Your bag is empty" action={<Link href="/shop/" className={buttonClass('primary')}>Shop the collection</Link>}>Add something to your bag before you check out.</EmptyState>
+        <ReorderPrompt className="mx-auto max-w-md" />
+      </>
+    );
   }
 
   const provider = getPaymentService();

@@ -38,3 +38,9 @@ Gourmet Peanut Brittle and the two collections; the contents of the collection p
 3. Look-alike photo filenames (`PB_50g_`, `RSP_50g-`, `RSP_50g_`, `PBs_150g`, `FPB_500g_`) are treated as **alternate photographs** of the same size. Their real meaning was not stated.
 4. The WhatsApp link uses the bulk-purchase number.
 5. "Essentials" replaces a "Bestsellers" section on the home page, because no sales data exists to support that claim.
+
+## Allergen information
+
+Every product states **"Contains peanuts (groundnut)."** (true for all Fauzey products) and tells customers to check the pack for full
+allergen information. No other allergen is claimed because none was supplied. **To confirm with Fauzey:** the exact wording printed on each
+pack. Add it to `PACK_ALLERGEN_WORDING` in `lib/config/allergens.ts` (keyed by product code) and it appears automatically as "As printed on the pack".

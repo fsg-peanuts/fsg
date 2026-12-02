@@ -45,6 +45,22 @@ git push -u origin main
 
 Later updates: commit and `git push`. Every push to `main` redeploys.
 
+## Updating a site that is already live
+
+Copy the updated project over your local repository (or apply the supplied patch), then:
+
+```bash
+git apply --check fauzey-update-1.patch   # dry run: reports problems without changing anything
+git apply fauzey-update-1.patch
+npm ci                                    # no new dependencies, but keeps your lockfile in sync
+npm run typecheck && npm run lint && npm test && npm run build
+git add -A
+git commit -m "Add WhatsApp ordering, allergen notice, installable offline site, favourites, shareable boxes"
+git push
+```
+
+The push triggers the existing workflow. After it turns green, hard-refresh once; the new service worker installs on the first visit.
+
 ## Before and after publishing: checks
 
 ```bash

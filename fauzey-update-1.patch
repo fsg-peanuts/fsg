@@ -1,0 +1,2189 @@
+diff --git a/README.md b/README.md
+index 529dc10..d94b78a 100644
+--- a/README.md
++++ b/README.md
+@@ -5,6 +5,7 @@ A premium Ghanaian peanut and peanut-butter house, as a fast, accessible, fully
+ 
+ - **Stack:** Next.js 15 (App Router, static export), React 19, TypeScript, Tailwind CSS 3, Framer Motion, Lucide.
+ - **Hosting:** GitHub Pages only. Live URL: `https://GITHUB_USERNAME.github.io/fauzey-peanut/`
++- **Phone-ready:** installable, works offline for browsing and the bag, WhatsApp ordering, favourites, shareable gift boxes.
+ - **Checkout:** a clearly labelled *demonstration*. No payment is taken and no order is stored. See [docs/FEATURE_STATUS.md](docs/FEATURE_STATUS.md).
+ 
+ ## Quick start
+@@ -19,7 +20,7 @@ npm run dev          # http://localhost:3000  (no base path in dev)
+ | Command | What it does |
+ |---|---|
+ | `npm run dev` | Local development server |
+-| `npm run build` | Scans images, builds the static site into `out/` (base path `/fauzey-peanut`) |
++| `npm run build` | Scans images, builds the static site into `out/` (base path `/fauzey-peanut`), then writes the offline service worker |
+ | `npm run preview` | Serves `out/` exactly as GitHub Pages does, at `http://localhost:4173/fauzey-peanut/` |
+ | `npm run typecheck` / `lint` / `test` | TypeScript, ESLint, unit tests (Vitest) |
+ | `npm run scan:images` | Detects which product photographs exist in `public/images/products/` |
+@@ -43,6 +44,7 @@ Full steps and exact Git commands: **[docs/DEPLOYMENT.md](docs/DEPLOYMENT.md)**.
+ - [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md): structure, static-export constraints, adapters, future backend
+ - [docs/PRODUCT_DATA.md](docs/PRODUCT_DATA.md): how to edit products, sizes, prices and label data; assumptions to confirm
+ - [docs/IMAGES.md](docs/IMAGES.md): the image manifest, filename rules, and the report-before-move workflow
++- [docs/PWA.md](docs/PWA.md): installable site and offline behaviour
+ - [docs/FEATURE_STATUS.md](docs/FEATURE_STATUS.md): what works locally, what is static, what needs a backend
+ 
+ ## Project layout
+diff --git a/app/apple-icon.png b/app/apple-icon.png
+new file mode 100644
+index 0000000000000000000000000000000000000000..92b09f9723445a020219246bacd732c12a107808
+GIT binary patch
+literal 4138
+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
+
+literal 0
+HcmV?d00001
+
+diff --git a/app/favourites/page.tsx b/app/favourites/page.tsx
+new file mode 100644
+index 0000000..206c860
+--- /dev/null
++++ b/app/favourites/page.tsx
+@@ -0,0 +1,13 @@
++import { FavouritesPage } from '@/components/commerce/FavouritesPage';
++import { pageMetadata } from '@/lib/seo';
++
++export const metadata = { ...pageMetadata({ title: 'Your favourites', description: 'Fauzey products you have saved on this device.', path: '/favourites/' }), robots: { index: false, follow: true } };
++
++export default function Page() {
++  return (
++    <div className="page-x pb-28 pt-14 sm:pt-20">
++      <h1 className="display-lg mb-10">Your favourites</h1>
++      <FavouritesPage />
++    </div>
++  );
++}
+diff --git a/app/gifts/build-your-box/page.tsx b/app/gifts/build-your-box/page.tsx
+index 7f28570..cbff34b 100644
+--- a/app/gifts/build-your-box/page.tsx
++++ b/app/gifts/build-your-box/page.tsx
+@@ -1,4 +1,6 @@
++import { Suspense } from 'react';
+ import { BoxBuilder } from '@/components/gifts/BoxBuilder';
++import { Skeleton } from '@/components/ui/Skeleton';
+ import { pageMetadata } from '@/lib/seo';
+ 
+ export const metadata = pageMetadata({ title: 'Build Your Fauzey Box', description: 'Choose a box of 3, 5 or 8 items and fill it with your favourite Fauzey products.', path: '/gifts/build-your-box/' });
+@@ -10,7 +12,7 @@ export default function BuildYourBoxPage() {
+         <h1 className="display-lg">Build Your Fauzey Box</h1>
+         <p className="lede mt-5">Choose a box size, fill every space, and add it to your bag.</p>
+       </header>
+-      <BoxBuilder />
++      <Suspense fallback={<Skeleton className="h-[32rem] w-full" />}><BoxBuilder /></Suspense>
+     </div>
+   );
+ }
+diff --git a/app/layout.tsx b/app/layout.tsx
+index b2d0b52..f372a65 100644
+--- a/app/layout.tsx
++++ b/app/layout.tsx
+@@ -13,6 +13,9 @@ import { AnnouncementBar } from '@/components/navigation/AnnouncementBar';
+ import { Footer } from '@/components/navigation/Footer';
+ import { Header } from '@/components/navigation/Header';
+ import { AppProviders } from '@/components/providers/AppProviders';
++import { OfflineBanner } from '@/components/pwa/OfflineBanner';
++import { PwaRegister } from '@/components/pwa/PwaRegister';
++import { WhatsAppFab } from '@/components/whatsapp/WhatsAppFab';
+ import { SITE } from '@/lib/config/site';
+ import { SITE_URL } from '@/lib/utils/assets';
+ 
+@@ -23,6 +26,7 @@ export const metadata: Metadata = {
+   applicationName: SITE.name,
+   openGraph: { siteName: SITE.name, locale: 'en_GH', type: 'website' },
+   robots: { index: true, follow: true },
++  appleWebApp: { capable: true, title: 'Fauzey', statusBarStyle: 'black-translucent' },
+ };
+ 
+ export const viewport: Viewport = { width: 'device-width', initialScale: 1, themeColor: '#611F0A' };
+@@ -33,11 +37,14 @@ export default function RootLayout({ children }: { children: ReactNode }) {
+       <body>
+         <AppProviders>
+           <a href="#main" className="sr-only-focusable fixed left-3 top-3 z-[100] bg-snow px-4 py-3 font-semibold text-espresso">Skip to content</a>
++          <OfflineBanner />
+           <AnnouncementBar />
+           <Header />
+           <main id="main" tabIndex={-1} className="outline-none">{children}</main>
+           <Footer />
+           <BagDrawer />
++          <WhatsAppFab />
++          <PwaRegister />
+         </AppProviders>
+       </body>
+     </html>
+diff --git a/app/manifest.ts b/app/manifest.ts
+new file mode 100644
+index 0000000..880cd17
+--- /dev/null
++++ b/app/manifest.ts
+@@ -0,0 +1,33 @@
++import type { MetadataRoute } from 'next';
++import { SITE } from '@/lib/config/site';
++import { BASE_PATH } from '@/lib/utils/assets';
++
++export const dynamic = 'force-static';
++
++/** Web app manifest. start_url and scope include the base path so install works on github.io/fauzey-peanut/. */
++export default function manifest(): MetadataRoute.Manifest {
++  const b = BASE_PATH;
++  return {
++    id: `${b}/`,
++    name: SITE.name,
++    short_name: 'Fauzey',
++    description: SITE.description,
++    start_url: `${b}/`,
++    scope: `${b}/`,
++    display: 'standalone',
++    background_color: '#F0D9A7',
++    theme_color: '#611F0A',
++    lang: 'en-GH',
++    categories: ['food', 'shopping'],
++    icons: [
++      { src: `${b}/icons/icon-192.png`, sizes: '192x192', type: 'image/png', purpose: 'any' },
++      { src: `${b}/icons/icon-512.png`, sizes: '512x512', type: 'image/png', purpose: 'any' },
++      { src: `${b}/icons/icon-maskable-512.png`, sizes: '512x512', type: 'image/png', purpose: 'maskable' },
++    ],
++    shortcuts: [
++      { name: 'Shop', url: `${b}/shop/` },
++      { name: 'My bag', url: `${b}/bag/` },
++      { name: 'Favourites', url: `${b}/favourites/` },
++    ],
++  };
++}
+diff --git a/app/offline/page.tsx b/app/offline/page.tsx
+new file mode 100644
+index 0000000..fa7f8b5
+--- /dev/null
++++ b/app/offline/page.tsx
+@@ -0,0 +1,15 @@
++import { ButtonLink } from '@/components/ui/Button';
++import { EmptyState } from '@/components/ui/EmptyState';
++import { pageMetadata } from '@/lib/seo';
++
++export const metadata = { ...pageMetadata({ title: 'You are offline', description: 'This page is not available offline yet.', path: '/offline/' }), robots: { index: false, follow: false } };
++
++export default function OfflinePage() {
++  return (
++    <div className="page-x section-y">
++      <EmptyState level={1} title="You are offline" action={<div className="flex flex-wrap justify-center gap-3"><ButtonLink href="/shop/">Browse saved products</ButtonLink><ButtonLink href="/bag/" variant="secondary">View my bag</ButtonLink></div>}>
++        This page has not been saved on your device yet. Pages you have already visited, and your bag, still work without a connection.
++      </EmptyState>
++    </div>
++  );
++}
+diff --git a/components/checkout/CheckoutFlow.tsx b/components/checkout/CheckoutFlow.tsx
+index eb00c77..38557b7 100644
+--- a/components/checkout/CheckoutFlow.tsx
++++ b/components/checkout/CheckoutFlow.tsx
+@@ -6,6 +6,7 @@ import { useEffect, useRef, useState, type FormEvent } from 'react';
+ import { OrderSummary } from '@/components/checkout/OrderSummary';
+ import { useBag } from '@/components/providers/BagProvider';
+ import { buttonClass } from '@/components/ui/Button';
++import { ReorderPrompt } from '@/components/commerce/ReorderPrompt';
+ import { EmptyState } from '@/components/ui/EmptyState';
+ import { SelectField, TextArea, TextField } from '@/components/ui/Field';
+ import { Skeleton } from '@/components/ui/Skeleton';
+@@ -35,7 +36,12 @@ export function CheckoutFlow() {
+ 
+   if (!hydrated) return <div className="grid gap-10 lg:grid-cols-12" role="status" aria-label="Loading checkout"><Skeleton className="h-96 lg:col-span-7" /><Skeleton className="h-72 lg:col-span-5" /></div>;
+   if (summary.lines.length === 0) {
+-    return <EmptyState title="Your bag is empty" action={<Link href="/shop/" className={buttonClass('primary')}>Shop the collection</Link>}>Add something to your bag before you check out.</EmptyState>;
++    return (
++      <>
++        <EmptyState title="Your bag is empty" action={<Link href="/shop/" className={buttonClass('primary')}>Shop the collection</Link>}>Add something to your bag before you check out.</EmptyState>
++        <ReorderPrompt className="mx-auto max-w-md" />
++      </>
++    );
+   }
+ 
+   const provider = getPaymentService();
+diff --git a/components/checkout/OrderSummary.tsx b/components/checkout/OrderSummary.tsx
+index 42a8d3f..55df8e2 100644
+--- a/components/checkout/OrderSummary.tsx
++++ b/components/checkout/OrderSummary.tsx
+@@ -13,12 +13,13 @@ export function OrderSummary() {
+       <ul className="mt-5 divide-y divide-rule">
+         {summary.lines.map((l) => (
+           <li key={l.variantId} className="flex gap-3 py-3">
+-            <ProductImage stem={primaryStem(l.variant)} alt="" name={l.product.name} ratio="1 / 1" zoom={false} className="w-14 shrink-0 border border-rule" sizes="56px" />
++            <ProductImage stem={primaryStem(l.variant)} alt="" name={l.product.name} ratio="1 / 1" zoom={false} compact className="w-14 shrink-0 border border-rule" sizes="56px" />
+             <div className="min-w-0 flex-1 text-sm"><p className="font-semibold text-espresso">{l.product.name}</p><p className="text-muted">{l.variant.sizeLabel}, quantity {l.quantity}</p></div>
+             <Price amount={l.lineTotal} className="text-sm" />
+           </li>
+         ))}
+       </ul>
++      <p className="mt-4 border-t border-rule pt-4 text-sm"><span className="font-semibold text-espresso">Allergens:</span> all Fauzey products contain peanuts (groundnut). Check each pack for full allergen information.</p>
+       <dl className="mt-4 space-y-2 border-t border-rule pt-4 text-sm">
+         <div className="flex justify-between gap-4"><dt>Subtotal</dt><dd>{summary.fullyPriced ? formatMoney(summary.subtotal) : <span className="italic text-muted">{PRICE_PENDING_LABEL}</span>}</dd></div>
+         <div className="flex justify-between gap-4"><dt>Delivery fee</dt><dd className="italic text-muted">To be confirmed</dd></div>
+diff --git a/components/commerce/AllergenNotice.tsx b/components/commerce/AllergenNotice.tsx
+new file mode 100644
+index 0000000..f9c376c
+--- /dev/null
++++ b/components/commerce/AllergenNotice.tsx
+@@ -0,0 +1,27 @@
++import { ShieldAlert } from 'lucide-react';
++import { allergenInfo } from '@/lib/config/allergens';
++
++/** Prominent notice for product pages. */
++export function AllergenNotice({ productCode, className = '' }: { productCode: string; className?: string }) {
++  const a = allergenInfo(productCode);
++  return (
++    <aside aria-label="Allergen information" className={`flex gap-3 border border-espresso bg-snow p-4 ${className}`}>
++      <ShieldAlert aria-hidden className="mt-0.5 h-5 w-5 shrink-0 text-espresso" />
++      <div className="text-[0.95rem]">
++        <p className="font-semibold text-espresso">{a.headline}</p>
++        {a.packWording && <p className="mt-1"><span className="font-semibold">As printed on the pack:</span> {a.packWording}</p>}
++        <p className="mt-1 text-muted">{a.advice}</p>
++      </div>
++    </aside>
++  );
++}
++
++/** Small marker for product cards. */
++export function AllergenChip({ productCode }: { productCode: string }) {
++  return (
++    <p className="mt-2 inline-flex items-center gap-1.5 text-xs font-semibold text-espresso">
++      <ShieldAlert aria-hidden className="h-3.5 w-3.5" />
++      {allergenInfo(productCode).short}
++    </p>
++  );
++}
+diff --git a/components/commerce/BagDrawer.tsx b/components/commerce/BagDrawer.tsx
+index ba32ce2..80eb1b9 100644
+--- a/components/commerce/BagDrawer.tsx
++++ b/components/commerce/BagDrawer.tsx
+@@ -1,9 +1,12 @@
+ 'use client';
+ import Link from 'next/link';
+ import { BagLines, SubtotalRow } from '@/components/commerce/BagLines';
++import { ReorderPrompt } from '@/components/commerce/ReorderPrompt';
+ import { useBag } from '@/components/providers/BagProvider';
+ import { buttonClass } from '@/components/ui/Button';
+ import { Drawer } from '@/components/ui/Drawer';
++import { WhatsAppOrderButton } from '@/components/whatsapp/WhatsAppOrderButton';
++import { bagOrderMessage } from '@/lib/whatsapp';
+ 
+ export function BagDrawer() {
+   const { drawerOpen, closeBag, summary } = useBag();
+@@ -19,6 +22,7 @@ export function BagDrawer() {
+             <div className="py-16 text-center">
+               <p className="mb-6 font-serif text-2xl text-espresso">Your bag is empty.</p>
+               <Link href="/shop/" onClick={closeBag} className={buttonClass('primary')}>Shop the collection</Link>
++              <ReorderPrompt className="mt-8" />
+             </div>
+           ) : <BagLines onNavigate={closeBag} />}
+         </div>
+@@ -27,6 +31,7 @@ export function BagDrawer() {
+             <SubtotalRow />
+             <p className="text-xs text-muted">Delivery is confirmed with you after you send your order request.</p>
+             <Link href="/checkout/" onClick={closeBag} className={buttonClass('primary', 'lg', 'w-full')}>Go to checkout</Link>
++            <WhatsAppOrderButton className="w-full" source="bag-drawer" message={bagOrderMessage(summary)} />
+             <Link href="/bag/" onClick={closeBag} className="block text-center text-sm underline underline-offset-4">View full bag</Link>
+           </div>
+         )}
+diff --git a/components/commerce/BagLines.tsx b/components/commerce/BagLines.tsx
+index 2c0d34b..65033a4 100644
+--- a/components/commerce/BagLines.tsx
++++ b/components/commerce/BagLines.tsx
+@@ -15,7 +15,7 @@ export function BagLines({ onNavigate }: { onNavigate?: () => void }) {
+       {summary.lines.map((l) => (
+         <li key={l.variantId} className="grid grid-cols-[5rem_1fr] gap-4 py-5">
+           <Link href={`/products/${l.product.slug}/`} onClick={onNavigate} tabIndex={-1} aria-hidden="true">
+-            <ProductImage stem={primaryStem(l.variant)} alt="" name={l.product.name} ratio="1 / 1" zoom={false} className="border border-rule" />
++            <ProductImage stem={primaryStem(l.variant)} alt="" name={l.product.name} ratio="1 / 1" zoom={false} compact className="border border-rule" />
+           </Link>
+           <div className="min-w-0">
+             <div className="flex items-start justify-between gap-3">
+diff --git a/components/commerce/BagPage.tsx b/components/commerce/BagPage.tsx
+index 4cb199b..bd3bf73 100644
+--- a/components/commerce/BagPage.tsx
++++ b/components/commerce/BagPage.tsx
+@@ -4,12 +4,22 @@ import { BagLines, SubtotalRow } from '@/components/commerce/BagLines';
+ import { useBag } from '@/components/providers/BagProvider';
+ import { buttonClass } from '@/components/ui/Button';
+ import { EmptyState } from '@/components/ui/EmptyState';
++import { ReorderPrompt } from '@/components/commerce/ReorderPrompt';
+ import { Skeleton } from '@/components/ui/Skeleton';
++import { WhatsAppOrderButton } from '@/components/whatsapp/WhatsAppOrderButton';
++import { bagOrderMessage } from '@/lib/whatsapp';
+ 
+ export function BagPage() {
+   const { summary, hydrated, clear } = useBag();
+   if (!hydrated) return <Skeleton className="h-72 w-full" />;
+-  if (summary.lines.length === 0) return <EmptyState title="Your bag is empty" action={<Link href="/shop/" className={buttonClass('primary')}>Shop the collection</Link>}>Choose a size and add something to your bag.</EmptyState>;
++  if (summary.lines.length === 0) {
++    return (
++      <>
++        <EmptyState title="Your bag is empty" action={<Link href="/shop/" className={buttonClass('primary')}>Shop the collection</Link>}>Choose a size and add something to your bag.</EmptyState>
++        <ReorderPrompt className="mx-auto max-w-md" />
++      </>
++    );
++  }
+   return (
+     <div className="grid gap-12 lg:grid-cols-12 lg:gap-16">
+       <div className="lg:col-span-7"><BagLines /><button type="button" onClick={clear} className="mt-4 text-sm underline underline-offset-4">Empty bag</button></div>
+@@ -18,6 +28,8 @@ export function BagPage() {
+         <SubtotalRow />
+         <p className="text-sm text-muted">Delivery fee and final total are confirmed with you. Checkout creates an order request, not a payment.</p>
+         <Link href="/checkout/" className={buttonClass('primary', 'lg', 'w-full')}>Go to checkout</Link>
++        <WhatsAppOrderButton className="w-full" source="bag-page" message={bagOrderMessage(summary)} />
++        <p className="text-xs text-muted">WhatsApp opens with your bag. Prices, delivery and payment are agreed with Fauzey in the chat.</p>
+         <Link href="/shop/" className="block text-center text-sm underline underline-offset-4">Continue shopping</Link>
+       </aside>
+     </div>
+diff --git a/components/commerce/FavouriteButton.tsx b/components/commerce/FavouriteButton.tsx
+new file mode 100644
+index 0000000..4e3c294
+--- /dev/null
++++ b/components/commerce/FavouriteButton.tsx
+@@ -0,0 +1,21 @@
++'use client';
++import { Heart } from 'lucide-react';
++import { useFavourites } from '@/components/providers/FavouritesProvider';
++
++export function FavouriteButton({ slug, name, variant = 'overlay' }: { slug: string; name: string; variant?: 'overlay' | 'inline' }) {
++  const { has, toggle, hydrated } = useFavourites();
++  const on = hydrated && has(slug);
++  const icon = <Heart aria-hidden className={`h-5 w-5 transition-colors ${on ? 'fill-espresso text-espresso' : 'text-espresso'}`} />;
++  if (variant === 'inline') {
++    return (
++      <button type="button" aria-pressed={on} onClick={() => toggle(slug)} className="inline-flex min-h-[2.75rem] items-center gap-2 text-sm font-semibold text-espresso underline-offset-4 hover:underline">
++        {icon}<span>{on ? 'Saved to favourites' : 'Save to favourites'}</span><span className="sr-only">: {name}</span>
++      </button>
++    );
++  }
++  return (
++    <button type="button" aria-pressed={on} aria-label={`Favourite: ${name}`} onClick={() => toggle(slug)} className="absolute right-2 top-2 z-10 grid h-11 w-11 place-items-center border border-rule bg-snow/95 transition-colors hover:border-espresso">
++      {icon}
++    </button>
++  );
++}
+diff --git a/components/commerce/FavouritesPage.tsx b/components/commerce/FavouritesPage.tsx
+new file mode 100644
+index 0000000..910a928
+--- /dev/null
++++ b/components/commerce/FavouritesPage.tsx
+@@ -0,0 +1,30 @@
++'use client';
++import Link from 'next/link';
++import { ProductCard } from '@/components/commerce/ProductCard';
++import { useFavourites } from '@/components/providers/FavouritesProvider';
++import { buttonClass } from '@/components/ui/Button';
++import { EmptyState } from '@/components/ui/EmptyState';
++import { CatalogueSkeleton } from '@/components/ui/Skeleton';
++import { PRODUCTS } from '@/lib/data/catalogue';
++
++export function FavouritesPage() {
++  const { slugs, hydrated, clear } = useFavourites();
++  if (!hydrated) return <CatalogueSkeleton />;
++  const products = slugs.map((s) => PRODUCTS.find((p) => p.slug === s)).filter((p): p is NonNullable<typeof p> => !!p);
++  if (products.length === 0) {
++    return (
++      <EmptyState title="No favourites yet" action={<div className="flex flex-wrap justify-center gap-3"><Link href="/shop/" className={buttonClass('primary')}>Browse the collection</Link><Link href="/atelier/" className={buttonClass('secondary')}>Find your Fauzey</Link></div>}>
++        Tap the heart on any product to save it here. Favourites stay on this device.
++      </EmptyState>
++    );
++  }
++  return (
++    <div>
++      <p role="status" aria-live="polite" className="mb-6 text-sm text-muted">{products.length} saved {products.length === 1 ? 'product' : 'products'}. Saved on this device only.</p>
++      <ul className="grid grid-cols-1 gap-x-5 gap-y-14 min-[480px]:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
++        {products.map((p) => <li key={p.slug}><ProductCard product={p} headingLevel={2} /></li>)}
++      </ul>
++      <button type="button" onClick={clear} className="mt-10 text-sm underline underline-offset-4">Remove all favourites</button>
++    </div>
++  );
++}
+diff --git a/components/commerce/ProductCard.tsx b/components/commerce/ProductCard.tsx
+index ab1d743..bfe2a38 100644
+--- a/components/commerce/ProductCard.tsx
++++ b/components/commerce/ProductCard.tsx
+@@ -2,6 +2,8 @@
+ import Link from 'next/link';
+ import { useState } from 'react';
+ import { AddToBagButton } from '@/components/commerce/AddToBagButton';
++import { AllergenChip } from '@/components/commerce/AllergenNotice';
++import { FavouriteButton } from '@/components/commerce/FavouriteButton';
+ import { Price } from '@/components/commerce/Price';
+ import { ProductImage } from '@/components/commerce/ProductImage';
+ import { primaryStem } from '@/lib/data/catalogue';
+@@ -14,12 +16,16 @@ export function ProductCard({ product, ratio = '4 / 5', priority = false, headin
+   const href = `/products/${product.slug}/`;
+   return (
+     <article className="group flex flex-col">
+-      <Link href={href} className="block" tabIndex={-1} aria-hidden="true">
+-        <ProductImage stem={primaryStem(variant)} alt={`${product.name}, ${variant.sizeLabel}`} name={product.name} sizeLabel={variant.sizeLabel} ratio={ratio} priority={priority} className="border border-rule" />
+-      </Link>
++      <div className="relative">
++        <Link href={href} className="block" tabIndex={-1} aria-hidden="true">
++          <ProductImage stem={primaryStem(variant)} alt={`${product.name}, ${variant.sizeLabel}`} name={product.name} sizeLabel={variant.sizeLabel} ratio={ratio} priority={priority} className="border border-rule" />
++        </Link>
++        <FavouriteButton slug={product.slug} name={product.name} />
++      </div>
+       <div className="mt-4 flex-1">
+         <Heading className="font-serif text-[1.55rem] leading-tight"><Link href={href} className="link-underline">{product.name}</Link></Heading>
+         <p className="mt-1 text-sm text-muted">{product.tagline}</p>
++        <AllergenChip productCode={product.code} />
+         <p className="mt-2"><Price amount={variant.price} /></p>
+       </div>
+       <div className="mt-4 flex items-stretch gap-2">
+diff --git a/components/commerce/ProductImage.tsx b/components/commerce/ProductImage.tsx
+index b1a6735..68f901c 100644
+--- a/components/commerce/ProductImage.tsx
++++ b/components/commerce/ProductImage.tsx
+@@ -12,13 +12,15 @@ interface Props {
+   sizes?: string;
+   priority?: boolean;
+   zoom?: boolean;
++  /** Thumbnail mode: the placeholder shows only the peanut mark (no text that would be clipped). */
++  compact?: boolean;
+ }
+ 
+ /**
+  * Renders the real Fauzey photograph when it exists in public/images/products; otherwise a designed
+  * placeholder. Never substitutes stock photography.
+  */
+-export function ProductImage({ stem, alt, name, sizeLabel, ratio = '1 / 1', className = '', sizes = '(min-width:1024px) 33vw, 50vw', priority = false, zoom = true }: Props) {
++export function ProductImage({ stem, alt, name, sizeLabel, ratio = '1 / 1', className = '', sizes = '(min-width:1024px) 33vw, 50vw', priority = false, zoom = true, compact = false }: Props) {
+   const img = resolveImage(stem);
+   return (
+     <div className={`relative overflow-hidden bg-snow ${className}`} style={{ aspectRatio: ratio }}>
+@@ -35,11 +37,15 @@ export function ProductImage({ stem, alt, name, sizeLabel, ratio = '1 / 1', clas
+           className={`h-full w-full object-contain p-3 transition-transform duration-[600ms] ease-out ${zoom ? 'motion-safe:group-hover:scale-[1.03]' : ''}`}
+         />
+       ) : (
+-        <div role="img" aria-label={`${alt} (photograph coming soon)`} className="flex h-full w-full flex-col items-center justify-center gap-3 bg-butter px-4 text-center text-chestnut">
+-          <PeanutMark detail className="h-auto w-1/2 max-w-[9rem] text-chestnut/70" />
+-          <span aria-hidden className="font-serif text-lg leading-tight text-espresso">{name}{sizeLabel ? `, ${sizeLabel}` : ''}</span>
+-          <span aria-hidden className="text-[0.68rem] font-semibold uppercase tracking-label text-espresso">Photograph coming soon</span>
+-          {process.env.NODE_ENV !== 'production' && stem && <span aria-hidden className="text-[0.65rem] text-muted/80">expects {stem}.png|jpg|webp</span>}
++        <div role="img" aria-label={`${alt || name} (photograph coming soon)`} className={`flex h-full w-full flex-col items-center justify-center bg-butter text-center text-chestnut ${compact ? 'p-2' : 'gap-3 px-4'}`}>
++          <PeanutMark detail={!compact} className={compact ? 'h-auto w-3/4 text-chestnut/70' : 'h-auto w-1/2 max-w-[9rem] text-chestnut/70'} />
++          {!compact && (
++            <>
++              <span aria-hidden className="font-serif text-lg leading-tight text-espresso">{name}{sizeLabel ? `, ${sizeLabel}` : ''}</span>
++              <span aria-hidden className="text-[0.68rem] font-semibold uppercase tracking-label text-espresso">Photograph coming soon</span>
++              {process.env.NODE_ENV !== 'production' && stem && <span aria-hidden className="text-[0.65rem] text-muted/80">expects {stem}.png|jpg|webp</span>}
++            </>
++          )}
+         </div>
+       )}
+     </div>
+diff --git a/components/commerce/ProductLabel.tsx b/components/commerce/ProductLabel.tsx
+index 1bef53f..e8cc35d 100644
+--- a/components/commerce/ProductLabel.tsx
++++ b/components/commerce/ProductLabel.tsx
+@@ -1,3 +1,4 @@
++import { allergenInfo } from '@/lib/config/allergens';
+ import { SITE } from '@/lib/config/site';
+ import type { LabelInfo } from '@/lib/domain/types';
+ 
+@@ -7,7 +8,8 @@ export interface BatchInfo { manufacturingDate?: string; expiryDate?: string; ba
+  * Reusable product-label information. Every field is dynamic and optional. Nothing is fabricated:
+  * dates and batch numbers are "Variable" (printed on each pack) unless real values are passed in.
+  */
+-export function ProductLabel({ label, netWeight, batch, productName }: { label: LabelInfo; netWeight: string; batch?: BatchInfo; productName: string }) {
++export function ProductLabel({ label, netWeight, batch, productName, productCode }: { label: LabelInfo; netWeight: string; batch?: BatchInfo; productName: string; productCode: string }) {
++  const allergen = allergenInfo(productCode);
+   const hasDetails = Boolean(label.ingredients || label.manufacturer || label.fdaReference || label.storage);
+   const rows: [string, string | undefined][] = [
+     ['Net weight', netWeight],
+@@ -19,6 +21,7 @@ export function ProductLabel({ label, netWeight, batch, productName }: { label:
+     ['Location', label.location],
+     ['Registration / reference', label.registration],
+     ['FDA reference', label.fdaReference],
++    ['Allergen information', [allergen.headline, allergen.packWording].filter(Boolean).join(' ')],
+     ['Storage', label.storage],
+     ['Brand handle', label.brandHandle],
+     ['Email', label.email],
+diff --git a/components/commerce/ProductView.tsx b/components/commerce/ProductView.tsx
+index 19299f4..d2239b3 100644
+--- a/components/commerce/ProductView.tsx
++++ b/components/commerce/ProductView.tsx
+@@ -1,11 +1,15 @@
+ 'use client';
+ import { useEffect, useMemo, useState } from 'react';
+ import { AddToBagButton } from '@/components/commerce/AddToBagButton';
++import { AllergenNotice } from '@/components/commerce/AllergenNotice';
++import { FavouriteButton } from '@/components/commerce/FavouriteButton';
+ import { Price } from '@/components/commerce/Price';
+ import { ProductImage } from '@/components/commerce/ProductImage';
+ import { ProductLabel } from '@/components/commerce/ProductLabel';
+ import { QuantityStepper } from '@/components/commerce/QuantityStepper';
+ import { VariantSelector } from '@/components/commerce/VariantSelector';
++import { WhatsAppOrderButton } from '@/components/whatsapp/WhatsAppOrderButton';
++import { productOrderMessage } from '@/lib/whatsapp';
+ import { track } from '@/lib/analytics';
+ import { getCategory } from '@/lib/data/categories';
+ import { resolveImage } from '@/lib/data/images';
+@@ -38,7 +42,7 @@ export function ProductView({ product }: { product: Product }) {
+               {gallery.map((g, i) => (
+                 <li key={g.stem} className="w-20">
+                   <button type="button" onClick={() => setActive(i)} aria-label={`Show photograph ${i + 1} of ${gallery.length}`} aria-current={i === active} className={`block w-full border ${i === active ? 'border-espresso' : 'border-rule'}`}>
+-                    <ProductImage stem={g.stem} alt="" name={product.name} ratio="1 / 1" zoom={false} />
++                    <ProductImage stem={g.stem} alt="" name={product.name} ratio="1 / 1" zoom={false} compact />
+                   </button>
+                 </li>
+               ))}
+@@ -50,7 +54,9 @@ export function ProductView({ product }: { product: Product }) {
+           <p className="label text-chestnut">{category?.name}</p>
+           <h1 className="display-md mt-3">{product.name}</h1>
+           <p className="lede mt-4 italic text-chestnut">{product.tagline}</p>
++          <div className="mt-2"><FavouriteButton slug={product.slug} name={product.name} variant="inline" /></div>
+           <p className="mt-6 max-w-[32rem] text-[1.02rem]">{product.description}</p>
++          <AllergenNotice productCode={product.code} className="mt-6 max-w-[32rem]" />
+ 
+           <div className="mt-8 border-t border-rule pt-6">
+             <p className="mb-5 text-2xl"><Price amount={variant.price} className="text-2xl" /></p>
+@@ -68,6 +74,8 @@ export function ProductView({ product }: { product: Product }) {
+                 <AddToBagButton variantId={variant.id} quantity={quantity} productName={product.name} sizeLabel={variant.sizeLabel} />
+               </div>
+             </div>
++            <WhatsAppOrderButton className="mt-4 w-full" source="product" message={productOrderMessage({ productName: product.name, sizeLabel: variant.sizeLabel, quantity, unitPrice: variant.price })} />
++            <p className="mt-2 text-xs text-muted">Opens WhatsApp with your order. No payment is taken on this website.</p>
+             <p className="mt-4 text-xs text-muted">SKU {variant.sku}</p>
+           </div>
+ 
+@@ -77,7 +85,7 @@ export function ProductView({ product }: { product: Product }) {
+         </div>
+       </div>
+ 
+-      <div className="mt-16 lg:mt-24"><ProductLabel label={product.label} netWeight={variant.sizeLabel} productName={product.name} /></div>
++      <div className="mt-16 lg:mt-24"><ProductLabel label={product.label} netWeight={variant.sizeLabel} productName={product.name} productCode={product.code} /></div>
+ 
+       {/* Sticky mobile purchase action */}
+       <div className="fixed inset-x-0 bottom-0 z-40 border-t border-rule bg-cream/95 px-4 py-3 backdrop-blur md:hidden" data-testid="sticky-buy">
+diff --git a/components/commerce/ReorderPrompt.tsx b/components/commerce/ReorderPrompt.tsx
+new file mode 100644
+index 0000000..c614845
+--- /dev/null
++++ b/components/commerce/ReorderPrompt.tsx
+@@ -0,0 +1,43 @@
++'use client';
++import { History } from 'lucide-react';
++import { useEffect, useState } from 'react';
++import { useBag } from '@/components/providers/BagProvider';
++import { buttonClass } from '@/components/ui/Button';
++import { useToast } from '@/components/ui/Toast';
++import { track } from '@/lib/analytics';
++import { getVariantBySku } from '@/lib/data/catalogue';
++import { loadOrderRequest, type OrderRequest } from '@/lib/orders';
++import { planReorder } from '@/lib/reorder';
++
++/** "Order again": refills the bag from the last order request saved on this device. */
++export function ReorderPrompt({ className = '' }: { className?: string }) {
++  const [order, setOrder] = useState<OrderRequest | null>(null);
++  const { add } = useBag();
++  const { toast } = useToast();
++  useEffect(() => { setOrder(loadOrderRequest()); }, []);
++  if (!order) return null;
++
++  const plan = planReorder(order.items, getVariantBySku);
++  if (plan.adds.length === 0) return null;
++  const date = new Date(order.createdAt).toLocaleDateString('en-GH', { day: 'numeric', month: 'short', year: 'numeric' });
++
++  function reorder() {
++    plan.adds.forEach((a) => add(a.variantId, a.quantity));
++    track('reorder', { reference: order?.reference, lines: plan.adds.length });
++    toast(`Added ${plan.adds.length} ${plan.adds.length === 1 ? 'item' : 'items'} from your last order request to your bag.`, { label: 'View bag', href: '/bag/' });
++    setOrder(null);
++  }
++
++  return (
++    <section aria-label="Order again" className={`border border-rule bg-snow p-5 text-left ${className}`}>
++      <p className="flex items-center gap-2 font-serif text-2xl text-espresso"><History aria-hidden className="h-5 w-5" />Order again</p>
++      <p className="mt-1 text-sm text-muted">Your last order request, {date}.</p>
++      <ul className="mt-3 space-y-1 text-sm">
++        {plan.adds.map((a) => <li key={a.variantId}>{a.quantity} × {a.label}</li>)}
++      </ul>
++      {plan.skipped.length > 0 && <p className="mt-2 text-xs text-muted">No longer available: {plan.skipped.join(', ')}.</p>}
++      <button type="button" onClick={reorder} className={buttonClass('primary', 'md', 'mt-4 w-full sm:w-auto')}>Add these to my bag</button>
++      <p className="mt-2 text-xs text-muted">Prices are checked again today.</p>
++    </section>
++  );
++}
+diff --git a/components/gifts/BoxBuilder.tsx b/components/gifts/BoxBuilder.tsx
+index 5352b12..386e395 100644
+--- a/components/gifts/BoxBuilder.tsx
++++ b/components/gifts/BoxBuilder.tsx
+@@ -1,20 +1,28 @@
+ 'use client';
+-import { Plus, X } from 'lucide-react';
++import { Link2, MessageCircle, Plus, Share2, X } from 'lucide-react';
+ import Link from 'next/link';
++import { useSearchParams } from 'next/navigation';
+ import { useMemo, useState } from 'react';
+ import { ProductImage } from '@/components/commerce/ProductImage';
+ import { useBag } from '@/components/providers/BagProvider';
+ import { buttonClass } from '@/components/ui/Button';
+ import { useToast } from '@/components/ui/Toast';
+ import { track } from '@/lib/analytics';
++import { BOX_SIZES, decodeBox, encodeBox, type BoxSize } from '@/lib/commerce/box-share';
+ import { PRODUCTS, getVariantWithProduct, primaryStem } from '@/lib/data/catalogue';
++import { assetPath } from '@/lib/utils/assets';
++import { whatsappShareLink } from '@/lib/whatsapp';
+ 
+-const BOX_SIZES = [3, 5, 8] as const;
+ const CHOICES = PRODUCTS.filter((p) => p.category !== 'gifts');
++const ALLOWED = new Set(CHOICES.flatMap((p) => p.variants.map((v) => v.id)));
+ 
+ export function BoxBuilder() {
+-  const [size, setSize] = useState<(typeof BOX_SIZES)[number]>(3);
+-  const [slots, setSlots] = useState<string[]>([]);
++  const params = useSearchParams();
++  const [shared] = useState(() => decodeBox(params, ALLOWED));
++  const [size, setSize] = useState<BoxSize>(shared?.size ?? 3);
++  const [slots, setSlots] = useState<string[]>(shared?.slots ?? []);
++  const [showSharedNote, setShowSharedNote] = useState(!!shared);
++  const [link, setLink] = useState('');
+   const [pick, setPick] = useState<Record<string, string>>({});
+   const { add } = useBag();
+   const { toast } = useToast();
+@@ -26,7 +34,33 @@ export function BoxBuilder() {
+     return [...m.entries()];
+   }, [slots]);
+ 
++  const summaryText = grouped.map(([id, qty]) => { const h = getVariantWithProduct(id)!; return `${qty} × ${h.product.name} (${h.variant.sizeLabel})`; }).join(', ');
++
++  function buildShare() {
++    const url = `${window.location.origin}${assetPath('/gifts/build-your-box/')}?${encodeBox(size, slots)}`;
++    setLink(url);
++    return { url, text: `A Fauzey Box of ${size}: ${summaryText}. Open it, change it, or build your own:` };
++  }
++
++  async function share(method: 'native' | 'copy') {
++    const { url, text } = buildShare();
++    track('box_share', { method, size });
++    if (method === 'native') {
++      try { await navigator.share({ title: 'My Fauzey Box', text, url }); } catch { /* user dismissed the share sheet */ }
++      return;
++    }
++    try { await navigator.clipboard.writeText(url); toast('Link copied. Paste it anywhere to share your box.'); }
++    catch { toast('Copy the link from the box below.'); }
++  }
++
++  function whatsappShare() {
++    const { url, text } = buildShare();
++    track('box_share', { method: 'whatsapp', size });
++    window.open(whatsappShareLink(`${text}\n${url}`), '_blank', 'noopener,noreferrer');
++  }
++
+   function addToBox(variantId: string) {
++    setShowSharedNote(false);
+     if (full) return;
+     if (slots.length === 0) track('gift_builder_started');
+     setSlots((s) => [...s, variantId]);
+@@ -42,12 +76,18 @@ export function BoxBuilder() {
+   return (
+     <div className="grid gap-12 lg:grid-cols-12 lg:gap-16">
+       <div className="lg:col-span-7">
++        {showSharedNote && (
++          <p role="status" className="mb-8 border border-espresso bg-butter p-4 text-[0.95rem]">
++            This box was shared with you. Change anything you like, then add it to your bag.
++            {shared && shared.dropped > 0 && <span className="mt-1 block text-sm text-muted">{shared.dropped} {shared.dropped === 1 ? 'item' : 'items'} in the link could not be used.</span>}
++          </p>
++        )}
+         <fieldset className="mb-10">
+           <legend className="mb-3 font-serif text-3xl text-espresso">1. Choose your box</legend>
+           <div className="flex gap-3">
+             {BOX_SIZES.map((n) => (
+               <label key={n} className={`cursor-pointer ${slots.length > n ? 'pointer-events-none opacity-40' : ''}`}>
+-                <input type="radio" name="box-size" className="peer sr-only" checked={size === n} disabled={slots.length > n} onChange={() => setSize(n)} />
++                <input type="radio" name="box-size" className="peer sr-only" checked={size === n} disabled={slots.length > n} onChange={() => { setSize(n); setShowSharedNote(false); }} />
+                 <span className="grid min-h-[3.5rem] min-w-[6.5rem] place-items-center border border-rule bg-snow px-5 font-serif text-2xl transition-colors peer-checked:border-espresso peer-checked:bg-espresso peer-checked:text-snow peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-espresso">{n} items</span>
+               </label>
+             ))}
+@@ -61,7 +101,7 @@ export function BoxBuilder() {
+             const v = p.variants.find((x) => x.id === vid) ?? p.variants[0];
+             return (
+               <li key={p.slug} className="flex gap-4 border border-rule bg-snow p-3">
+-                <ProductImage stem={primaryStem(v)} alt="" name={p.name} ratio="1 / 1" zoom={false} className="w-24 shrink-0 border border-rule" sizes="96px" />
++                <ProductImage stem={primaryStem(v)} alt="" name={p.name} ratio="1 / 1" zoom={false} compact className="w-24 shrink-0 border border-rule" sizes="96px" />
+                 <div className="flex min-w-0 flex-1 flex-col">
+                   <p className="font-serif text-xl leading-tight text-espresso">{p.name}</p>
+                   <div className="mt-auto flex items-center gap-2 pt-3">
+@@ -89,8 +129,8 @@ export function BoxBuilder() {
+                 <li key={i} className={`relative aspect-square border ${hit ? 'border-espresso bg-butter' : 'border-dashed border-rule bg-cream'}`}>
+                   {hit ? (
+                     <>
+-                      <ProductImage stem={primaryStem(hit.variant)} alt={`${hit.product.name}, ${hit.variant.sizeLabel}`} name={hit.product.name} ratio="1 / 1" zoom={false} className="!bg-transparent" sizes="80px" />
+-                      <button type="button" onClick={() => setSlots((s) => s.filter((_, j) => j !== i))} aria-label={`Remove ${hit.product.name}, ${hit.variant.sizeLabel} from box`} className="absolute -right-2 -top-2 grid h-6 w-6 place-items-center bg-espresso text-snow"><X aria-hidden className="h-3.5 w-3.5" /></button>
++                      <ProductImage stem={primaryStem(hit.variant)} alt={`${hit.product.name}, ${hit.variant.sizeLabel}`} name={hit.product.name} ratio="1 / 1" zoom={false} compact className="!bg-transparent" sizes="80px" />
++                      <button type="button" onClick={() => { setSlots((s) => s.filter((_, j) => j !== i)); setShowSharedNote(false); }} aria-label={`Remove ${hit.product.name}, ${hit.variant.sizeLabel} from box`} className="absolute -right-2 -top-2 grid h-6 w-6 place-items-center bg-espresso text-snow"><X aria-hidden className="h-3.5 w-3.5" /></button>
+                     </>
+                   ) : <span aria-hidden className="grid h-full place-items-center font-serif text-xl text-rule">{i + 1}</span>}
+                 </li>
+@@ -106,6 +146,25 @@ export function BoxBuilder() {
+           <button type="button" disabled={!full} onClick={addBoxToBag} className={buttonClass('primary', 'lg', 'mt-5 w-full')}>Add box to bag</button>
+           {!full && <p className="mt-3 text-center text-xs text-muted">Choose {size - slots.length} more to complete your box.</p>}
+           <Link href="/bag/" className="mt-4 block text-center text-sm underline underline-offset-4">View bag</Link>
++
++          {slots.length > 0 && (
++            <div className="mt-6 border-t border-rule pt-5">
++              <p className="font-serif text-2xl text-espresso">Share this box</p>
++              <div className="mt-3 flex flex-wrap gap-2">
++                {typeof navigator !== 'undefined' && 'share' in navigator && (
++                  <button type="button" onClick={() => share('native')} className={buttonClass('secondary', 'md', '!min-h-[2.75rem] !px-4 !text-[0.72rem]')}><Share2 aria-hidden className="h-4 w-4" />Share</button>
++                )}
++                <button type="button" onClick={() => share('copy')} className={buttonClass('secondary', 'md', '!min-h-[2.75rem] !px-4 !text-[0.72rem]')}><Link2 aria-hidden className="h-4 w-4" />Copy link</button>
++                <button type="button" onClick={whatsappShare} className={buttonClass('secondary', 'md', '!min-h-[2.75rem] !px-4 !text-[0.72rem]')}><MessageCircle aria-hidden className="h-4 w-4" />WhatsApp</button>
++              </div>
++              {link && (
++                <div className="mt-3">
++                  <label htmlFor="box-link" className="sr-only">Link to this box</label>
++                  <input id="box-link" readOnly value={link} onFocus={(e) => e.currentTarget.select()} className="field !min-h-[2.5rem] !py-1.5 text-xs" />
++                </div>
++              )}
++            </div>
++          )}
+         </div>
+       </aside>
+     </div>
+diff --git a/components/navigation/Footer.tsx b/components/navigation/Footer.tsx
+index 05b40ec..acdc1d1 100644
+--- a/components/navigation/Footer.tsx
++++ b/components/navigation/Footer.tsx
+@@ -1,5 +1,6 @@
+ import Link from 'next/link';
+ import { PeanutMark } from '@/components/brand/PeanutMark';
++import { InstallAppButton } from '@/components/pwa/InstallAppButton';
+ import { CATEGORIES } from '@/lib/data/categories';
+ import { SITE, whatsappLink } from '@/lib/config/site';
+ 
+@@ -13,6 +14,7 @@ export function Footer() {
+             <PeanutMark className="mb-6 h-9 w-[4.5rem] text-amber" />
+             <p className="font-serif text-4xl leading-tight text-snow sm:text-5xl">The craft of the humble nut.</p>
+             <p className="mt-6 max-w-sm text-[0.95rem] text-butter/90">A premium Ghanaian peanut and peanut-butter house, from {SITE.location}.</p>
++            <div className="mt-6"><InstallAppButton /></div>
+           </div>
+           <nav aria-label="Footer shop" className="lg:col-span-2 lg:col-start-7">
+             <h2 className="mb-4 font-sans text-sm font-semibold uppercase tracking-label text-almond">Shop</h2>
+@@ -24,7 +26,7 @@ export function Footer() {
+           <nav aria-label="Footer explore" className="lg:col-span-2">
+             <h2 className="mb-4 font-sans text-sm font-semibold uppercase tracking-label text-almond">Explore</h2>
+             <ul className="space-y-2.5 text-[0.95rem]">
+-              {[['Peanut Atelier', '/atelier/'], ['Our Story', '/story/'], ['Gifts', '/gifts/'], ['Build Your Box', '/gifts/build-your-box/'], ['Corporate gifting', '/gifts/corporate/'], ['Journal', '/journal/'], ['Shopping bag', '/bag/']].map(([l, h]) => (
++              {[['Peanut Atelier', '/atelier/'], ['Our Story', '/story/'], ['Gifts', '/gifts/'], ['Build Your Box', '/gifts/build-your-box/'], ['Corporate gifting', '/gifts/corporate/'], ['Journal', '/journal/'], ['Favourites', '/favourites/'], ['Shopping bag', '/bag/']].map(([l, h]) => (
+                 <li key={h}><Link className={link} href={h}>{l}</Link></li>
+               ))}
+             </ul>
+diff --git a/components/navigation/Header.tsx b/components/navigation/Header.tsx
+index dc8e9bc..788a235 100644
+--- a/components/navigation/Header.tsx
++++ b/components/navigation/Header.tsx
+@@ -1,17 +1,20 @@
+ 'use client';
+-import { Menu, Search, ShoppingBag } from 'lucide-react';
++import { Heart, Menu, Search, ShoppingBag } from 'lucide-react';
+ import Link from 'next/link';
+ import { usePathname } from 'next/navigation';
+ import { useEffect, useRef, useState } from 'react';
+ import { Logo } from '@/components/brand/Logo';
+ import { SearchDialog } from '@/components/navigation/SearchDialog';
+ import { useBag } from '@/components/providers/BagProvider';
++import { useFavourites } from '@/components/providers/FavouritesProvider';
+ import { Drawer } from '@/components/ui/Drawer';
+ import { NAV_ITEMS, SITE } from '@/lib/config/site';
+ 
+ export function Header() {
+   const pathname = usePathname();
+   const { summary, hydrated, openBag } = useBag();
++  const fav = useFavourites();
++  const favCount = fav.hydrated ? fav.slugs.length : 0;
+   const [menuOpen, setMenuOpen] = useState(false);
+   const [searchOpen, setSearchOpen] = useState(false);
+   const [hidden, setHidden] = useState(false);
+@@ -51,6 +54,10 @@ export function Header() {
+           <div className="flex items-center justify-end gap-1">
+             <Link href="/contact/" className="link-underline mr-4 hidden text-[0.8rem] font-medium uppercase tracking-[0.16em] text-snow xl:inline-block">Contact</Link>
+             <button type="button" className={iconBtn} aria-label="Search" onClick={() => setSearchOpen(true)}><Search aria-hidden className="h-5 w-5" /></button>
++            <Link href="/favourites/" className={`${iconBtn} hidden sm:grid`} aria-label={`Favourites, ${favCount} saved`}>
++              <Heart aria-hidden className="h-5 w-5" />
++              {favCount > 0 && <span aria-hidden className="absolute right-0.5 top-1 grid h-5 min-w-5 place-items-center bg-butter px-1 text-[0.68rem] font-bold text-espresso">{favCount}</span>}
++            </Link>
+             <button type="button" className={`${iconBtn} -mr-2 sm:mr-0`} aria-label={`Open bag, ${count} ${count === 1 ? 'item' : 'items'}`} onClick={openBag}>
+               <ShoppingBag aria-hidden className="h-5 w-5" />
+               {count > 0 && <span aria-hidden className="absolute right-0.5 top-1 grid h-5 min-w-5 place-items-center bg-butter px-1 text-[0.68rem] font-bold text-espresso">{count}</span>}
+@@ -63,7 +70,7 @@ export function Header() {
+         <div className="flex h-full flex-col px-7 pb-8 pt-20">
+           <nav aria-label="Mobile primary">
+             <ul className="space-y-1">
+-              {[...NAV_ITEMS, { label: 'Contact', href: '/contact/' }].map((n) => (
++              {[...NAV_ITEMS, { label: 'Favourites', href: '/favourites/' }, { label: 'Contact', href: '/contact/' }].map((n) => (
+                 <li key={n.href}><Link href={n.href} onClick={() => setMenuOpen(false)} aria-current={isActive(n.href) ? 'page' : undefined} className="block py-2 font-serif text-4xl text-espresso hover:text-chestnut">{n.label}</Link></li>
+               ))}
+             </ul>
+diff --git a/components/providers/AppProviders.tsx b/components/providers/AppProviders.tsx
+index af689d8..3f3d37c 100644
+--- a/components/providers/AppProviders.tsx
++++ b/components/providers/AppProviders.tsx
+@@ -2,13 +2,14 @@
+ import { MotionConfig } from 'framer-motion';
+ import type { ReactNode } from 'react';
+ import { BagProvider } from '@/components/providers/BagProvider';
++import { FavouritesProvider } from '@/components/providers/FavouritesProvider';
+ import { ToastProvider } from '@/components/ui/Toast';
+ 
+ export function AppProviders({ children }: { children: ReactNode }) {
+   return (
+     <MotionConfig reducedMotion="user">
+       <ToastProvider>
+-        <BagProvider>{children}</BagProvider>
++        <BagProvider><FavouritesProvider>{children}</FavouritesProvider></BagProvider>
+       </ToastProvider>
+     </MotionConfig>
+   );
+diff --git a/components/providers/FavouritesProvider.tsx b/components/providers/FavouritesProvider.tsx
+new file mode 100644
+index 0000000..e19ce9b
+--- /dev/null
++++ b/components/providers/FavouritesProvider.tsx
+@@ -0,0 +1,51 @@
++'use client';
++import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from 'react';
++import { track } from '@/lib/analytics';
++import { sanitizeFavourites, toggleFavourite } from '@/lib/commerce/favourites';
++import { FAVOURITES_STORAGE_KEY } from '@/lib/config/commerce';
++import { PRODUCTS } from '@/lib/data/catalogue';
++
++interface FavouritesApi {
++  slugs: string[];
++  hydrated: boolean;
++  has: (slug: string) => boolean;
++  toggle: (slug: string) => void;
++  clear: () => void;
++}
++
++const Ctx = createContext<FavouritesApi | null>(null);
++const VALID = new Set(PRODUCTS.map((p) => p.slug));
++
++export function useFavourites(): FavouritesApi {
++  const v = useContext(Ctx);
++  if (!v) throw new Error('useFavourites must be used inside <FavouritesProvider>');
++  return v;
++}
++
++function read(): string[] {
++  try { return sanitizeFavourites(JSON.parse(localStorage.getItem(FAVOURITES_STORAGE_KEY) ?? '[]'), VALID); } catch { return []; }
++}
++
++export function FavouritesProvider({ children }: { children: ReactNode }) {
++  const [slugs, setSlugs] = useState<string[]>([]);
++  const [hydrated, setHydrated] = useState(false);
++
++  useEffect(() => {
++    setSlugs(read());
++    setHydrated(true);
++    const onStorage = (e: StorageEvent) => { if (e.key === FAVOURITES_STORAGE_KEY) setSlugs(read()); };
++    window.addEventListener('storage', onStorage);
++    return () => window.removeEventListener('storage', onStorage);
++  }, []);
++
++  useEffect(() => {
++    if (!hydrated) return;
++    try { localStorage.setItem(FAVOURITES_STORAGE_KEY, JSON.stringify(slugs)); } catch { /* storage unavailable */ }
++  }, [slugs, hydrated]);
++
++  const has = useCallback((slug: string) => slugs.includes(slug), [slugs]);
++  const toggle = useCallback((slug: string) => { setSlugs((s) => toggleFavourite(s, slug)); track('favourite_toggle', { slug }); }, []);
++  const clear = useCallback(() => setSlugs([]), []);
++  const value = useMemo(() => ({ slugs, hydrated, has, toggle, clear }), [slugs, hydrated, has, toggle, clear]);
++  return <Ctx.Provider value={value}>{children}</Ctx.Provider>;
++}
+diff --git a/components/pwa/InstallAppButton.tsx b/components/pwa/InstallAppButton.tsx
+new file mode 100644
+index 0000000..bb620ca
+--- /dev/null
++++ b/components/pwa/InstallAppButton.tsx
+@@ -0,0 +1,25 @@
++'use client';
++import { Download } from 'lucide-react';
++import { useEffect, useState, useSyncExternalStore } from 'react';
++import { canInstall, promptInstall, subscribeInstall } from '@/lib/pwa';
++
++/** Appears only when the browser offers installation (or on iPhone, where it explains how). */
++export function InstallAppButton() {
++  const available = useSyncExternalStore(subscribeInstall, canInstall, () => false);
++  const [ios, setIos] = useState(false);
++  useEffect(() => {
++    const isIos = /iphone|ipad|ipod/i.test(navigator.userAgent);
++    const standalone = window.matchMedia('(display-mode: standalone)').matches || (navigator as Navigator & { standalone?: boolean }).standalone === true;
++    setIos(isIos && !standalone);
++  }, []);
++
++  if (available) {
++    return (
++      <button type="button" onClick={() => { void promptInstall(); }} className="inline-flex items-center gap-2 border border-butter px-4 py-2 text-sm font-semibold text-butter transition-colors hover:bg-butter hover:text-espresso">
++        <Download aria-hidden className="h-4 w-4" />Install the Fauzey app
++      </button>
++    );
++  }
++  if (ios) return <p className="text-sm text-butter/90">To install on iPhone: tap Share, then “Add to Home Screen”.</p>;
++  return null;
++}
+diff --git a/components/pwa/OfflineBanner.tsx b/components/pwa/OfflineBanner.tsx
+new file mode 100644
+index 0000000..f75f37b
+--- /dev/null
++++ b/components/pwa/OfflineBanner.tsx
+@@ -0,0 +1,20 @@
++'use client';
++import { WifiOff } from 'lucide-react';
++import { useSyncExternalStore } from 'react';
++
++const subscribe = (cb: () => void) => {
++  window.addEventListener('online', cb);
++  window.addEventListener('offline', cb);
++  return () => { window.removeEventListener('online', cb); window.removeEventListener('offline', cb); };
++};
++
++export function OfflineBanner() {
++  const online = useSyncExternalStore(subscribe, () => navigator.onLine, () => true);
++  if (online) return null;
++  return (
++    <div role="status" className="flex items-center justify-center gap-2 bg-ink px-4 py-2 text-center text-sm text-butter" data-tone="dark">
++      <WifiOff aria-hidden className="h-4 w-4 shrink-0" />
++      You are offline. Saved pages and your bag still work.
++    </div>
++  );
++}
+diff --git a/components/pwa/PwaRegister.tsx b/components/pwa/PwaRegister.tsx
+new file mode 100644
+index 0000000..849dabf
+--- /dev/null
++++ b/components/pwa/PwaRegister.tsx
+@@ -0,0 +1,17 @@
++'use client';
++import { useEffect } from 'react';
++import { initInstallListeners } from '@/lib/pwa';
++import { BASE_PATH } from '@/lib/utils/assets';
++
++/** Registers the service worker (production only) and starts listening for the install prompt. */
++export function PwaRegister() {
++  useEffect(() => {
++    const stop = initInstallListeners();
++    if (process.env.NODE_ENV === 'production' && 'serviceWorker' in navigator) {
++      const register = () => { navigator.serviceWorker.register(`${BASE_PATH}/sw.js`, { scope: `${BASE_PATH}/` }).catch(() => { /* offline support is optional */ }); };
++      if (document.readyState === 'complete') register(); else window.addEventListener('load', register, { once: true });
++    }
++    return stop;
++  }, []);
++  return null;
++}
+diff --git a/components/whatsapp/WhatsAppFab.tsx b/components/whatsapp/WhatsAppFab.tsx
+new file mode 100644
+index 0000000..a9f0367
+--- /dev/null
++++ b/components/whatsapp/WhatsAppFab.tsx
+@@ -0,0 +1,26 @@
++'use client';
++import { MessageCircle } from 'lucide-react';
++import { usePathname } from 'next/navigation';
++import { track } from '@/lib/analytics';
++import { whatsappLink } from '@/lib/config/site';
++
++/** Small floating chat button. Sits above the sticky mobile buy bar on product pages. */
++export function WhatsAppFab() {
++  const pathname = usePathname() ?? '';
++  const aboveStickyBar = pathname.startsWith('/products/');
++  return (
++    <aside aria-label="Chat">
++      <a
++        href={whatsappLink('Hello Fauzey, I have a question.')}
++        target="_blank"
++        rel="noopener noreferrer"
++        onClick={() => track('whatsapp_click', { source: 'fab' })}
++        aria-label="Chat with Fauzey on WhatsApp (opens in a new tab)"
++        data-tone="dark"
++        className={`fixed right-4 z-40 grid h-14 w-14 place-items-center bg-espresso text-butter shadow-[0_0_0_1px_#B46F39] transition-colors hover:bg-chestnut sm:right-6 ${aboveStickyBar ? 'bottom-24 md:bottom-6' : 'bottom-5 sm:bottom-6'}`}
++      >
++        <MessageCircle aria-hidden className="h-6 w-6" />
++      </a>
++    </aside>
++  );
++}
+diff --git a/components/whatsapp/WhatsAppOrderButton.tsx b/components/whatsapp/WhatsAppOrderButton.tsx
+new file mode 100644
+index 0000000..6da1127
+--- /dev/null
++++ b/components/whatsapp/WhatsAppOrderButton.tsx
+@@ -0,0 +1,19 @@
++'use client';
++import { MessageCircle } from 'lucide-react';
++import { buttonClass } from '@/components/ui/Button';
++import { track } from '@/lib/analytics';
++import { whatsappOrderLink } from '@/lib/whatsapp';
++
++/** Opens WhatsApp with a prefilled order message. No payment happens on this website. */
++export function WhatsAppOrderButton({ message, label = 'Order on WhatsApp', source, variant = 'secondary', className = '', disabled = false }: { message: string; label?: string; source: string; variant?: 'primary' | 'secondary'; className?: string; disabled?: boolean }) {
++  if (disabled) {
++    return <span aria-disabled="true" className={buttonClass(variant, 'md', `opacity-50 ${className}`)}><MessageCircle aria-hidden className="h-4 w-4" />{label}</span>;
++  }
++  return (
++    <a href={whatsappOrderLink(message)} target="_blank" rel="noopener noreferrer" onClick={() => track('whatsapp_click', { source })} className={buttonClass(variant, 'md', className)}>
++      <MessageCircle aria-hidden className="h-4 w-4" />
++      {label}
++      <span className="sr-only"> (opens WhatsApp in a new tab)</span>
++    </a>
++  );
++}
+diff --git a/docs/DEPLOYMENT.md b/docs/DEPLOYMENT.md
+index 1503f5b..b46313e 100644
+--- a/docs/DEPLOYMENT.md
++++ b/docs/DEPLOYMENT.md
+@@ -45,6 +45,22 @@ git push -u origin main
+ 
+ Later updates: commit and `git push`. Every push to `main` redeploys.
+ 
++## Updating a site that is already live
++
++Copy the updated project over your local repository (or apply the supplied patch), then:
++
++```bash
++git apply --check fauzey-update-1.patch   # dry run: reports problems without changing anything
++git apply fauzey-update-1.patch
++npm ci                                    # no new dependencies, but keeps your lockfile in sync
++npm run typecheck && npm run lint && npm test && npm run build
++git add -A
++git commit -m "Add WhatsApp ordering, allergen notice, installable offline site, favourites, shareable boxes"
++git push
++```
++
++The push triggers the existing workflow. After it turns green, hard-refresh once; the new service worker installs on the first visit.
++
+ ## Before and after publishing: checks
+ 
+ ```bash
+diff --git a/docs/FEATURE_STATUS.md b/docs/FEATURE_STATUS.md
+index 12f8eae..16916be 100644
+--- a/docs/FEATURE_STATUS.md
++++ b/docs/FEATURE_STATUS.md
+@@ -7,6 +7,12 @@
+ | Bag drawer, mobile menu, search dialog, toasts, sticky mobile buy bar | **Works** | Keyboard and screen-reader support |
+ | Peanut Atelier recommendations | **Works (client-side)** | Based on product data, no taste claims |
+ | Build Your Fauzey Box | **Works (client-side)** | Adds the chosen items to the bag; box pricing awaiting configuration |
++| WhatsApp ordering (product page, bag drawer, bag page, floating chat button) | **Works** | Opens WhatsApp with a prefilled message to +233555973723; asks Fauzey to confirm price, delivery and payment. No payment on the site |
++| Allergen notice ("Contains peanuts (groundnut)") | **Works** | On every product page, label and card, and in checkout. Exact pack wording to be added in `lib/config/allergens.ts` |
++| Installable app + offline browsing | **Works (service worker)** | See `docs/PWA.md`. Production builds only |
++| Favourites | **Works (browser localStorage)** | Per device; heart on every product, `/favourites/` page |
++| Order again | **Works (browser localStorage)** | Refills the bag from the last order request on this device; prices re-read from today's catalogue |
++| Shareable Build Your Box links | **Works** | The box is encoded in the URL (`?box=5&items=PB-250.2_…`) and validated when opened. Share sheet, copy link, WhatsApp |
+ | Journal, Story, Gifts pages | **Static content** | Edit `lib/data/journal.ts` |
+ | Contact / corporate enquiry / newsletter | **Static, no server** | Produce a ready-to-send email or WhatsApp message; nothing is received by the site |
+ | Checkout | **Demonstration only** | Validates details; creates an *order request* to send by WhatsApp/email; no payment, no order record |
+diff --git a/docs/PRODUCT_DATA.md b/docs/PRODUCT_DATA.md
+index 2a40f65..3c6bed0 100644
+--- a/docs/PRODUCT_DATA.md
++++ b/docs/PRODUCT_DATA.md
+@@ -38,3 +38,9 @@ Gourmet Peanut Brittle and the two collections; the contents of the collection p
+ 3. Look-alike photo filenames (`PB_50g_`, `RSP_50g-`, `RSP_50g_`, `PBs_150g`, `FPB_500g_`) are treated as **alternate photographs** of the same size. Their real meaning was not stated.
+ 4. The WhatsApp link uses the bulk-purchase number.
+ 5. "Essentials" replaces a "Bestsellers" section on the home page, because no sales data exists to support that claim.
++
++## Allergen information
++
++Every product states **"Contains peanuts (groundnut)."** (true for all Fauzey products) and tells customers to check the pack for full
++allergen information. No other allergen is claimed because none was supplied. **To confirm with Fauzey:** the exact wording printed on each
++pack. Add it to `PACK_ALLERGEN_WORDING` in `lib/config/allergens.ts` (keyed by product code) and it appears automatically as "As printed on the pack".
+diff --git a/docs/PWA.md b/docs/PWA.md
+new file mode 100644
+index 0000000..762c706
+--- /dev/null
++++ b/docs/PWA.md
+@@ -0,0 +1,43 @@
++# Installable site and offline use
++
++The site is a Progressive Web App on GitHub Pages: visitors can install it to their phone's home screen and keep browsing
++the catalogue and their bag without a connection. Nothing here needs a backend.
++
++## What visitors get
++
++- **Install:** Chrome/Edge/Android show an "Install the Fauzey app" button in the footer when installation is available.
++  On iPhone the footer explains: Share, then "Add to Home Screen".
++- **Offline:** after the first visit the browser saves the site's pages, styles, scripts and Latin fonts. Offline, visitors can
++  browse every product page, open the shop, use the bag and favourites, and add items. An "You are offline" bar appears.
++  Pages that were never saved show a friendly offline screen.
++- **Data Saver:** if the phone's Data Saver is on, only a small core (home, shop, bag, contact, offline page) is saved up front.
++- **Not available offline:** WhatsApp, email links, and the order request hand-off (they need a connection). Photographs appear offline once
++  they have been viewed at least once.
++
++## How it works
++
++| File | Role |
++|---|---|
++| `app/manifest.ts` | Web app manifest (name, colours, icons, shortcuts, `scope` = base path) |
++| `public/icons/*`, `app/apple-icon.png` | App icons (192, 512, maskable 512, Apple touch). `public/icons/icon.svg` is the source |
++| `scripts/sw.template.js` | The service worker, readable and editable |
++| `scripts/build-sw.mjs` | Runs after `npm run build`; writes `out/sw.js` with the real page and asset lists and a version hash |
++| `components/pwa/*`, `lib/pwa.ts` | Registration (production only), install button, offline banner |
++| `app/offline/page.tsx` | The offline fallback screen |
++
++Strategy: pages are **network first** (3.5 s timeout, then the saved copy), build assets are **cache first**, images and fonts are
++**saved copy first, refreshed in the background**. Every deploy gets a new version hash, so old caches are removed on activation and
++visitors never get stuck on an old site. The worker only handles GET requests inside `/fauzey-peanut/`.
++
++## Checking it
++
++1. `npm run build && npm run preview`, open `http://localhost:4173/fauzey-peanut/` in Chrome.
++2. DevTools, Application tab: Manifest (installable, no warnings) and Service Workers (activated).
++3. Tick "Offline" under Network (or stop the preview server) and reload: saved pages still open.
++
++## Notes
++
++- The service worker is **not registered in `npm run dev`**, by design.
++- Changing `scripts/sw.template.js` needs a rebuild; the generated `out/sw.js` is not committed.
++- Add new top-level pages freely: `build-sw.mjs` discovers every exported page automatically.
++- To refresh the app icons, edit `public/icons/icon.svg` and re-export the PNGs at 192, 512 (and a maskable 512 with the mark inside the central 60%).
+diff --git a/lib/analytics/index.ts b/lib/analytics/index.ts
+index de597b3..959f37a 100644
+--- a/lib/analytics/index.ts
++++ b/lib/analytics/index.ts
+@@ -5,7 +5,8 @@
+ export type AnalyticsEvent =
+   | 'page_view' | 'product_view' | 'search' | 'category_view' | 'add_to_bag' | 'remove_from_bag'
+   | 'begin_checkout' | 'checkout_step' | 'order_request_created' | 'gift_builder_started'
+-  | 'gift_box_completed' | 'newsletter_interest';
++  | 'gift_box_completed' | 'newsletter_interest' | 'whatsapp_click' | 'favourite_toggle'
++  | 'reorder' | 'box_share' | 'pwa_install';
+ 
+ export function track(event: AnalyticsEvent, data?: Record<string, unknown>): void {
+   if (process.env.NODE_ENV === 'development') console.debug('[analytics]', event, data ?? {});
+diff --git a/lib/commerce/box-share.ts b/lib/commerce/box-share.ts
+new file mode 100644
+index 0000000..e1d5039
+--- /dev/null
++++ b/lib/commerce/box-share.ts
+@@ -0,0 +1,38 @@
++/**
++ * Shareable Build Your Box links, e.g.  /gifts/build-your-box/?box=5&items=PB-250.2_CP-500.1
++ *   box   = 3 | 5 | 8
++ *   items = variantId.quantity joined by "_"   (variant ids never contain "." or "_")
++ * Links are untrusted input: unknown ids, bad quantities and overflow are dropped, never trusted.
++ */
++export const BOX_SIZES = [3, 5, 8] as const;
++export type BoxSize = (typeof BOX_SIZES)[number];
++
++export interface SharedBox { size: BoxSize; slots: string[]; dropped: number }
++
++export function encodeBox(size: BoxSize, slots: string[]): string {
++  const counts = new Map<string, number>();
++  for (const id of slots) counts.set(id, (counts.get(id) ?? 0) + 1);
++  const items = [...counts.entries()].map(([id, n]) => `${id}.${n}`).join('_');
++  return `box=${size}&items=${items}`;
++}
++
++export function decodeBox(params: { get(name: string): string | null }, allowed: ReadonlySet<string>): SharedBox | null {
++  const raw = params.get('items');
++  if (!raw || raw.length > 400) return null;
++
++  const wanted: string[] = [];
++  let dropped = 0;
++  for (const part of raw.split('_')) {
++    const m = /^([A-Za-z0-9-]{1,20})\.(\d{1,2})$/.exec(part);
++    const qty = m ? Number(m[2]) : 0;
++    if (!m || !allowed.has(m[1]) || qty < 1) { dropped++; continue; }
++    for (let i = 0; i < qty; i++) wanted.push(m[1]);
++  }
++  if (wanted.length === 0) return null;
++
++  const asked = Number(params.get('box'));
++  const size: BoxSize = (BOX_SIZES as readonly number[]).includes(asked) ? (asked as BoxSize) : (BOX_SIZES.find((s) => s >= wanted.length) ?? 8);
++  const slots = wanted.slice(0, Math.max(size, 0));
++  dropped += wanted.length - slots.length;
++  return { size, slots, dropped };
++}
+diff --git a/lib/commerce/favourites.ts b/lib/commerce/favourites.ts
+new file mode 100644
+index 0000000..9044c2b
+--- /dev/null
++++ b/lib/commerce/favourites.ts
+@@ -0,0 +1,12 @@
++/** Pure favourites logic (product slugs). Stored on the visitor's device only. */
++export function toggleFavourite(list: string[], slug: string): string[] {
++  return list.includes(slug) ? list.filter((s) => s !== slug) : [...list, slug];
++}
++
++/** Keeps only known, unique slugs from whatever was in storage. */
++export function sanitizeFavourites(raw: unknown, valid: ReadonlySet<string>): string[] {
++  if (!Array.isArray(raw)) return [];
++  const seen = new Set<string>();
++  for (const v of raw) if (typeof v === 'string' && valid.has(v)) seen.add(v);
++  return [...seen];
++}
+diff --git a/lib/config/allergens.ts b/lib/config/allergens.ts
+new file mode 100644
+index 0000000..58ea666
+--- /dev/null
++++ b/lib/config/allergens.ts
+@@ -0,0 +1,24 @@
++/**
++ * ALLERGEN INFORMATION
++ *
++ * Every Fauzey product is made from peanuts (groundnut), so "Contains peanuts" is true for all of them.
++ * That is the only allergen statement written here. Other allergens (for example in the chilli lime mix,
++ * brittle, or collection packs) have NOT been supplied, so the site tells customers to check the pack.
++ *
++ * TO CONFIRM WITH FAUZEY: the exact allergen wording printed on each pack. When you have it, add it to
++ * PACK_ALLERGEN_WORDING below, keyed by product code (PB, CP, CLPM, RSP, PPF, GPB, FCP, FPB). It then
++ * appears automatically on that product's page, labelled "As printed on the pack".
++ */
++export const ALLERGEN_HEADLINE = 'Contains peanuts (groundnut).';
++export const ALLERGEN_SHORT = 'Contains peanuts';
++export const ALLERGEN_ADVICE = 'Check the pack for the full ingredient and allergen information before you eat.';
++
++export const PACK_ALLERGEN_WORDING: Record<string, string> = {
++  // PB: 'Exact wording from the Peanut Butter pack',
++};
++
++export interface AllergenInfo { headline: string; short: string; advice: string; packWording?: string }
++
++export function allergenInfo(productCode: string): AllergenInfo {
++  return { headline: ALLERGEN_HEADLINE, short: ALLERGEN_SHORT, advice: ALLERGEN_ADVICE, packWording: PACK_ALLERGEN_WORDING[productCode] };
++}
+diff --git a/lib/config/commerce.ts b/lib/config/commerce.ts
+index eedad79..a7a69d7 100644
+--- a/lib/config/commerce.ts
++++ b/lib/config/commerce.ts
+@@ -24,3 +24,4 @@ export const CURRENCY_DISPLAY: 'code' | 'symbol' = 'code';
+ export const MAX_LINE_QUANTITY = 99;
+ export const BAG_STORAGE_KEY = 'fauzey.bag.v1';
+ export const LAST_ORDER_STORAGE_KEY = 'fauzey.lastOrderRequest.v1';
++export const FAVOURITES_STORAGE_KEY = 'fauzey.favourites.v1';
+diff --git a/lib/data/catalogue.ts b/lib/data/catalogue.ts
+index 340eb1b..3109b84 100644
+--- a/lib/data/catalogue.ts
++++ b/lib/data/catalogue.ts
+@@ -81,3 +81,6 @@ export function getRelated(product: Product, count = 3): Product[] {
+ 
+ export const primaryStem = (variant: ProductVariant) =>
+   (variant.images.find((i) => i.role === 'primary') ?? variant.images[0])?.stem;
++
++const SKU_INDEX = new Map(PRODUCTS.flatMap((p) => p.variants.map((v) => [v.sku, { product: p, variant: v }] as const)));
++export const getVariantBySku = (sku: string) => SKU_INDEX.get(sku);
+diff --git a/lib/pwa.ts b/lib/pwa.ts
+new file mode 100644
+index 0000000..f718a68
+--- /dev/null
++++ b/lib/pwa.ts
+@@ -0,0 +1,32 @@
++import { track } from '@/lib/analytics';
++
++/** Tiny external store for the browser's install prompt, shared by components. */
++export interface BeforeInstallPromptEvent extends Event {
++  prompt: () => Promise<void>;
++  userChoice: Promise<{ outcome: 'accepted' | 'dismissed' }>;
++}
++
++let deferred: BeforeInstallPromptEvent | null = null;
++const listeners = new Set<() => void>();
++const emit = () => listeners.forEach((l) => l());
++
++export function initInstallListeners(): () => void {
++  const onPrompt = (e: Event) => { e.preventDefault(); deferred = e as BeforeInstallPromptEvent; emit(); };
++  const onInstalled = () => { deferred = null; emit(); track('pwa_install'); };
++  window.addEventListener('beforeinstallprompt', onPrompt);
++  window.addEventListener('appinstalled', onInstalled);
++  return () => { window.removeEventListener('beforeinstallprompt', onPrompt); window.removeEventListener('appinstalled', onInstalled); };
++}
++
++export const subscribeInstall = (cb: () => void) => { listeners.add(cb); return () => { listeners.delete(cb); }; };
++export const canInstall = () => deferred !== null;
++
++export async function promptInstall(): Promise<'accepted' | 'dismissed' | 'unavailable'> {
++  if (!deferred) return 'unavailable';
++  const ev = deferred;
++  await ev.prompt();
++  const { outcome } = await ev.userChoice;
++  deferred = null;
++  emit();
++  return outcome;
++}
+diff --git a/lib/reorder.ts b/lib/reorder.ts
+new file mode 100644
+index 0000000..5eea23e
+--- /dev/null
++++ b/lib/reorder.ts
+@@ -0,0 +1,22 @@
++import type { Product, OrderItemSnapshot, ProductVariant } from '@/lib/domain/types';
++
++export interface ReorderAdd { variantId: string; quantity: number; label: string }
++export interface ReorderPlan { adds: ReorderAdd[]; skipped: string[] }
++
++type SkuLookup = (sku: string) => { product: Product; variant: ProductVariant } | undefined;
++
++/**
++ * Turns a previous order request into bag additions. Only SKU and quantity are reused: prices are always
++ * re-read from today's catalogue, and items that no longer exist are reported as skipped.
++ */
++export function planReorder(items: OrderItemSnapshot[], lookup: SkuLookup): ReorderPlan {
++  const merged = new Map<string, ReorderAdd>();
++  const skipped: string[] = [];
++  for (const item of items) {
++    const hit = lookup(item.sku);
++    if (!hit || item.quantity < 1) { skipped.push(`${item.productName} (${item.sizeLabel})`); continue; }
++    const prev = merged.get(hit.variant.id);
++    merged.set(hit.variant.id, { variantId: hit.variant.id, quantity: (prev?.quantity ?? 0) + item.quantity, label: `${hit.product.name}, ${hit.variant.sizeLabel}` });
++  }
++  return { adds: [...merged.values()], skipped };
++}
+diff --git a/lib/whatsapp.ts b/lib/whatsapp.ts
+new file mode 100644
+index 0000000..5f4c5eb
+--- /dev/null
++++ b/lib/whatsapp.ts
+@@ -0,0 +1,33 @@
++import type { BagSummary } from '@/lib/commerce/bag';
++import { PRICE_PENDING_LABEL, formatMoney } from '@/lib/commerce/format';
++import { SITE, whatsappLink } from '@/lib/config/site';
++
++/**
++ * WhatsApp message builders. WhatsApp is a conversation, not a payment: messages always ask Fauzey to
++ * confirm price, delivery and how to pay. Prices appear only when configured in lib/data/prices.ts.
++ */
++const CLOSING = 'Please confirm the price, delivery and how to pay. Thank you.';
++
++export interface ProductOrderInput {
++  productName: string;
++  sizeLabel: string;
++  quantity: number;
++  unitPrice: number | null;
++}
++
++export function productOrderMessage({ productName, sizeLabel, quantity, unitPrice }: ProductOrderInput): string {
++  const price = unitPrice === null ? '' : ` @ ${formatMoney(unitPrice)} each`;
++  return [`Hello ${SITE.name}, I would like to order:`, `- ${quantity} x ${productName} (${sizeLabel})${price}`, '', CLOSING].join('\n');
++}
++
++export function bagOrderMessage(summary: BagSummary, giftNote?: string): string {
++  const lines = summary.lines.map((l) => `- ${l.quantity} x ${l.product.name} (${l.variant.sizeLabel})${l.unitPrice === null ? '' : ` @ ${formatMoney(l.unitPrice)} each`}`);
++  const subtotal = summary.fullyPriced ? `Subtotal: ${formatMoney(summary.subtotal)}` : `Subtotal: ${PRICE_PENDING_LABEL.toLowerCase()}, please confirm`;
++  const note = giftNote?.trim() ? ['', `Gift note: ${giftNote.trim()}`] : [];
++  return [`Hello ${SITE.name}, I would like to order:`, ...lines, '', subtotal, ...note, '', CLOSING].join('\n');
++}
++
++export const whatsappOrderLink = (message: string) => whatsappLink(message);
++
++/** Share-sheet link with no recipient (the user picks a contact). */
++export const whatsappShareLink = (text: string) => `https://wa.me/?text=${encodeURIComponent(text)}`;
+diff --git a/package.json b/package.json
+index 5c63127..30aa439 100644
+--- a/package.json
++++ b/package.json
+@@ -2,9 +2,11 @@
+   "name": "fauzey-peanut",
+   "version": "1.0.0",
+   "private": true,
+-  "description": "Fauzey Peanut — a luxury Ghanaian peanut and peanut-butter house. Static Next.js storefront for GitHub Pages.",
++  "description": "Fauzey Peanut \u2014 a luxury Ghanaian peanut and peanut-butter house. Static Next.js storefront for GitHub Pages.",
+   "license": "UNLICENSED",
+-  "engines": { "node": ">=20" },
++  "engines": {
++    "node": ">=20"
++  },
+   "scripts": {
+     "scan:images": "node scripts/scan-images.mjs",
+     "predev": "npm run scan:images",
+@@ -16,7 +18,8 @@
+     "typecheck": "tsc --noEmit",
+     "test": "vitest run",
+     "images:report": "node scripts/image-move-report.mjs",
+-    "images:variants": "node scripts/make-variants.mjs"
++    "images:variants": "node scripts/make-variants.mjs",
++    "postbuild": "node scripts/build-sw.mjs"
+   },
+   "dependencies": {
+     "@fontsource-variable/manrope": "^5.2.0",
+diff --git a/public/icons/icon-192.png b/public/icons/icon-192.png
+new file mode 100644
+index 0000000000000000000000000000000000000000..c8fc7deea5f98f387dd1800efa67b35457624ccd
+GIT binary patch
+literal 4401
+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
+SEx$(uLtR<tO|{~?kpBT%<WXt>
+
+literal 0
+HcmV?d00001
+
+diff --git a/public/icons/icon-512.png b/public/icons/icon-512.png
+new file mode 100644
+index 0000000000000000000000000000000000000000..52a8a1507997105ec7e06db4eb8d815b5b0c76c8
+GIT binary patch
+literal 12580
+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
+Klsz{M{(k^Vlq=By
+
+literal 0
+HcmV?d00001
+
+diff --git a/public/icons/icon-maskable-512.png b/public/icons/icon-maskable-512.png
+new file mode 100644
+index 0000000000000000000000000000000000000000..0b3aa5488d46feab1322553a678eb20883c8b6c0
+GIT binary patch
+literal 10071
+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
+
+literal 0
+HcmV?d00001
+
+diff --git a/public/icons/icon.svg b/public/icons/icon.svg
+new file mode 100644
+index 0000000..8ffe966
+--- /dev/null
++++ b/public/icons/icon.svg
+@@ -0,0 +1 @@
++<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><rect width="512" height="512" fill="#611F0A"/><g transform="translate(76 186) scale(3.0)" fill="none" stroke="#F0D9A7" stroke-width="3.2" stroke-linejoin="round"><path d="M30 6C14 6 4 16 4 30C4 44 14 54 30 54C42 54 50 48 54 44C58 40 62 40 66 44C70 48 78 54 90 54C106 54 116 44 116 30C116 16 106 6 90 6C78 6 70 12 66 16C62 20 58 20 54 16C50 12 42 6 30 6Z"/></g></svg>
+diff --git a/scripts/build-sw.mjs b/scripts/build-sw.mjs
+new file mode 100644
+index 0000000..20ba7eb
+--- /dev/null
++++ b/scripts/build-sw.mjs
+@@ -0,0 +1,60 @@
++#!/usr/bin/env node
++/**
++ * Post-build step: writes out/sw.js from scripts/sw.template.js.
++ * It lists every exported page and the build assets (JS, CSS, Latin fonts) they need, so installed
++ * visitors can browse the catalogue offline. Runs automatically after `npm run build`.
++ */
++import { readdirSync, readFileSync, statSync, writeFileSync, existsSync } from 'node:fs';
++import { createHash } from 'node:crypto';
++import { join, dirname, posix } from 'node:path';
++import { fileURLToPath } from 'node:url';
++
++const root = join(dirname(fileURLToPath(import.meta.url)), '..');
++const out = join(root, 'out');
++if (!existsSync(out)) { console.error('build-sw: out/ not found. Run `next build` first.'); process.exit(1); }
++
++const BASE = (process.env.NEXT_PUBLIC_BASE_PATH ?? (process.env.NODE_ENV === 'production' || existsSync(join(out, '_next')) ? '/fauzey-peanut' : '')).replace(/\/$/, '');
++const walk = (d) => readdirSync(d).flatMap((n) => { const p = join(d, n); return statSync(p).isDirectory() ? walk(p) : [p]; });
++
++const htmlFiles = walk(out).filter((f) => f.endsWith('.html') && !f.endsWith('404.html'));
++const toUrl = (file) => {
++  const rel = file.slice(out.length).replace(/\\/g, '/').replace(/index\.html$/, '');
++  return `${BASE}${rel}`;
++};
++
++// Only user-facing pages. Skip the confirmation page (always personal, always fresh).
++const pageUrls = htmlFiles.map(toUrl).filter((u) => u !== `${BASE}/order/`).sort();
++
++const ASSET_RE = new RegExp(`${BASE.replace(/\//g, '\\/')}\\/_next\\/static\\/[^"')\\s\\\\<>]+\\.(?:js|css)`, 'g');
++const assetsFor = (urls) => {
++  const set = new Set();
++  for (const u of urls) {
++    const file = join(out, u.slice(BASE.length), 'index.html');
++    if (!existsSync(file)) continue;
++    for (const m of readFileSync(file, 'utf8').matchAll(ASSET_RE)) set.add(m[0]);
++  }
++  // Fonts: only the Latin subset (woff2) is needed for this site's text. Other subsets are never downloaded by browsers.
++  for (const css of [...set].filter((a) => a.endsWith('.css'))) {
++    const text = readFileSync(join(out, css.slice(BASE.length)), 'utf8');
++    for (const m of text.matchAll(/url\(([^)]+\.woff2)\)/g)) {
++      const u = m[1].replace(/^['"]|['"]$/g, '');
++      if (/-latin-\d+-(?:normal|italic)\./.test(u)) set.add(u.startsWith('/') ? u : posix.join(posix.dirname(css), u));
++    }
++  }
++  return [...set].sort();
++};
++
++const corePages = [`${BASE}/`, `${BASE}/shop/`, `${BASE}/bag/`, `${BASE}/contact/`, `${BASE}/offline/`].filter((u) => pageUrls.includes(u));
++const precache = { pages: pageUrls, assets: assetsFor(pageUrls), corePages, coreAssets: assetsFor(corePages) };
++
++const version = createHash('sha256')
++  .update(JSON.stringify(precache))
++  .update(htmlFiles.map((f) => readFileSync(f)).reduce((h, b) => h.update(b), createHash('sha256')).digest('hex'))
++  .digest('hex').slice(0, 10);
++
++const template = readFileSync(join(root, 'scripts', 'sw.template.js'), 'utf8');
++writeFileSync(join(out, 'sw.js'), template.replace('__VERSION__', version).replace('__BASE__', BASE).replace('__PRECACHE__', JSON.stringify(precache, null, 1)));
++
++const size = (urls) => urls.reduce((s, u) => { const f = join(out, u.slice(BASE.length)); try { return s + statSync(statSync(f).isDirectory() ? join(f, 'index.html') : f).size; } catch { return s; } }, 0);
++const kb = (n) => `${(n / 1024).toFixed(0)} KB`;
++console.log(`build-sw: version ${version}; ${precache.pages.length} pages (${kb(size(precache.pages))}) + ${precache.assets.length} assets (${kb(size(precache.assets))}) saved on install; Data Saver core: ${precache.corePages.length} pages + ${precache.coreAssets.length} assets.`);
+diff --git a/scripts/sw.template.js b/scripts/sw.template.js
+new file mode 100644
+index 0000000..341c022
+--- /dev/null
++++ b/scripts/sw.template.js
+@@ -0,0 +1,88 @@
++/* Fauzey Peanut service worker. GENERATED into out/sw.js by scripts/build-sw.mjs: edit this template, not the output.
++ *
++ * Strategy (tuned for weak connections):
++ *  - Pages:        network first with a short timeout, falling back to the saved copy, then to /offline/.
++ *  - Build assets: cache first (their filenames change whenever their content changes).
++ *  - Images/fonts: serve saved copy immediately, refresh in the background.
++ *  - Never touches non-GET requests, other origins, or anything outside the site's base path.
++ *  - Respects the browser's "Data Saver" setting: only a small core is pre-saved in that case.
++ */
++const VERSION = '__VERSION__';
++const BASE = '__BASE__';
++const PAGES = `fauzey-pages-${VERSION}`;
++const STATIC = `fauzey-static-${VERSION}`;
++const RUNTIME = `fauzey-runtime-${VERSION}`;
++const OFFLINE = `${BASE}/offline/`;
++const NET_TIMEOUT_MS = 3500;
++
++const PRECACHE = __PRECACHE__;
++
++self.addEventListener('install', (event) => {
++  const saveData = !!(self.navigator && self.navigator.connection && self.navigator.connection.saveData);
++  const pages = saveData ? PRECACHE.corePages : PRECACHE.pages;
++  const assets = saveData ? PRECACHE.coreAssets : PRECACHE.assets;
++  event.waitUntil(
++    (async () => {
++      const [pc, sc] = await Promise.all([caches.open(PAGES), caches.open(STATIC)]);
++      // allSettled: one failed file must not abort the whole install.
++      await Promise.allSettled([
++        ...pages.map((u) => pc.add(new Request(u, { cache: 'reload' }))),
++        ...assets.map((u) => sc.add(new Request(u))),
++      ]);
++      await self.skipWaiting();
++    })(),
++  );
++});
++
++self.addEventListener('activate', (event) => {
++  const keep = new Set([PAGES, STATIC, RUNTIME]);
++  event.waitUntil(
++    (async () => {
++      for (const name of await caches.keys()) if (name.startsWith('fauzey-') && !keep.has(name)) await caches.delete(name);
++      await self.clients.claim();
++    })(),
++  );
++});
++
++async function pageStrategy(event) {
++  const req = event.request;
++  const cache = await caches.open(PAGES);
++  const cached = (await cache.match(req)) || (await cache.match(req, { ignoreSearch: true }));
++  const network = fetch(req).then((res) => {
++    if (res.ok && res.type === 'basic') cache.put(req, res.clone());
++    return res;
++  });
++  event.waitUntil(network.catch(() => undefined)); // finish refreshing the saved copy even after we have responded
++  if (!cached) {
++    try { return await network; } catch { return (await cache.match(OFFLINE)) || Response.error(); }
++  }
++  return Promise.race([network.catch(() => cached), new Promise((resolve) => setTimeout(() => resolve(cached), NET_TIMEOUT_MS))]);
++}
++
++async function cacheFirst(req) {
++  const cache = await caches.open(STATIC);
++  const hit = await cache.match(req);
++  if (hit) return hit;
++  const res = await fetch(req);
++  if (res.ok) cache.put(req, res.clone());
++  return res;
++}
++
++async function staleWhileRevalidate(req) {
++  const cache = await caches.open(RUNTIME);
++  const hit = await cache.match(req);
++  const refresh = fetch(req).then((res) => { if (res.ok && res.type === 'basic') cache.put(req, res.clone()); return res; });
++  if (hit) { refresh.catch(() => undefined); return hit; }
++  return refresh;
++}
++
++self.addEventListener('fetch', (event) => {
++  const req = event.request;
++  if (req.method !== 'GET') return;
++  const url = new URL(req.url);
++  if (url.origin !== self.location.origin || !url.pathname.startsWith(`${BASE}/`)) return;
++
++  if (req.mode === 'navigate') return void event.respondWith(pageStrategy(event));
++  if (url.pathname.startsWith(`${BASE}/_next/static/`)) return void event.respondWith(cacheFirst(req));
++  if (req.destination === 'image' || req.destination === 'font' || url.pathname.endsWith('.webmanifest')) return void event.respondWith(staleWhileRevalidate(req));
++});
+diff --git a/tests/commerce.test.ts b/tests/commerce.test.ts
+index a43c694..bd31e11 100644
+--- a/tests/commerce.test.ts
++++ b/tests/commerce.test.ts
+@@ -136,3 +136,68 @@ describe('payments & orders', () => {
+     expect(canTransition('CANCELLED', 'PAID')).toBe(false);
+   });
+ });
++
++import { allergenInfo } from '@/lib/config/allergens';
++describe('allergen information', () => {
++  it('states peanuts for every product and never invents pack wording', () => {
++    for (const p of PRODUCTS) {
++      const a = allergenInfo(p.code);
++      expect(a.headline.toLowerCase()).toContain('peanut');
++      expect(a.advice.toLowerCase()).toContain('check the pack');
++      expect(a.packWording).toBeUndefined();
++    }
++  });
++});
++
++import { sanitizeFavourites, toggleFavourite } from '@/lib/commerce/favourites';
++import { getVariantBySku } from '@/lib/data/catalogue';
++import { planReorder } from '@/lib/reorder';
++describe('favourites', () => {
++  it('toggles and sanitises', () => {
++    expect(toggleFavourite([], 'peanut-butter')).toEqual(['peanut-butter']);
++    expect(toggleFavourite(['peanut-butter'], 'peanut-butter')).toEqual([]);
++    const valid = new Set(PRODUCTS.map((p) => p.slug));
++    expect(sanitizeFavourites(['peanut-butter', 'peanut-butter', 'ghost', 5, null], valid)).toEqual(['peanut-butter']);
++    expect(sanitizeFavourites('nonsense', valid)).toEqual([]);
++  });
++});
++describe('order again', () => {
++  const items = [
++    { sku: 'FZY-PB-500G', productName: "Fauzey's Peanut Butter", sizeLabel: '500g', quantity: 2, unitPrice: 99 },
++    { sku: 'FZY-PB-500G', productName: "Fauzey's Peanut Butter", sizeLabel: '500g', quantity: 1, unitPrice: 99 },
++    { sku: 'FZY-XX-1KG', productName: 'Retired product', sizeLabel: '1kg', quantity: 1, unitPrice: null },
++  ];
++  it('merges lines, skips unknown SKUs, and never reuses old prices', () => {
++    const plan = planReorder(items, getVariantBySku);
++    expect(plan.adds).toHaveLength(1);
++    expect(plan.adds[0]).toMatchObject({ variantId: 'PB-500', quantity: 3 });
++    expect(plan.skipped).toEqual(['Retired product (1kg)']);
++    expect(JSON.stringify(plan)).not.toContain('99');
++  });
++});
++
++import { BOX_SIZES, decodeBox, encodeBox } from '@/lib/commerce/box-share';
++describe('shareable box links', () => {
++  const allowed = new Set(['PB-250', 'CP-500', 'RSP-100']);
++  const q = (s: string) => new URLSearchParams(s);
++  it('round-trips a box', () => {
++    const slots = ['PB-250', 'CP-500', 'PB-250'];
++    const encoded = encodeBox(5, slots);
++    expect(encoded).toBe('box=5&items=PB-250.2_CP-500.1');
++    const back = decodeBox(q(encoded), allowed)!;
++    expect(back.size).toBe(5);
++    expect([...back.slots].sort()).toEqual([...slots].sort());
++    expect(back.dropped).toBe(0);
++  });
++  it('treats links as untrusted', () => {
++    expect(decodeBox(q(''), allowed)).toBeNull();
++    expect(decodeBox(q('items=EVIL.3'), allowed)).toBeNull();
++    const d = decodeBox(q('box=3&items=PB-250.2_EVIL.5_CP-500.9'), allowed)!;
++    expect(d.slots).toHaveLength(3);
++    expect(d.slots.every((s) => allowed.has(s))).toBe(true);
++    expect(d.dropped).toBeGreaterThan(0);
++    expect(decodeBox(q('box=99&items=PB-250.4'), allowed)!.size).toBe(5);
++    expect(BOX_SIZES).toContain(decodeBox(q('items=PB-250.1'), allowed)!.size);
++    expect(decodeBox(q('items=' + 'PB-250.1_'.repeat(100)), allowed)).toBeNull();
++  });
++});

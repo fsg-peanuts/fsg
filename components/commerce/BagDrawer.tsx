@@ -1,9 +1,12 @@
 'use client';
 import Link from 'next/link';
 import { BagLines, SubtotalRow } from '@/components/commerce/BagLines';
+import { ReorderPrompt } from '@/components/commerce/ReorderPrompt';
 import { useBag } from '@/components/providers/BagProvider';
 import { buttonClass } from '@/components/ui/Button';
 import { Drawer } from '@/components/ui/Drawer';
+import { WhatsAppOrderButton } from '@/components/whatsapp/WhatsAppOrderButton';
+import { bagOrderMessage } from '@/lib/whatsapp';
 
 export function BagDrawer() {
   const { drawerOpen, closeBag, summary } = useBag();
@@ -19,6 +22,7 @@ export function BagDrawer() {
             <div className="py-16 text-center">
               <p className="mb-6 font-serif text-2xl text-espresso">Your bag is empty.</p>
               <Link href="/shop/" onClick={closeBag} className={buttonClass('primary')}>Shop the collection</Link>
+              <ReorderPrompt className="mt-8" />
             </div>
           ) : <BagLines onNavigate={closeBag} />}
         </div>
@@ -27,6 +31,7 @@ export function BagDrawer() {
             <SubtotalRow />
             <p className="text-xs text-muted">Delivery is confirmed with you after you send your order request.</p>
             <Link href="/checkout/" onClick={closeBag} className={buttonClass('primary', 'lg', 'w-full')}>Go to checkout</Link>
+            <WhatsAppOrderButton className="w-full" source="bag-drawer" message={bagOrderMessage(summary)} />
             <Link href="/bag/" onClick={closeBag} className="block text-center text-sm underline underline-offset-4">View full bag</Link>
           </div>
         )}

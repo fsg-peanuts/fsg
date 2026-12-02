@@ -81,3 +81,6 @@ export function getRelated(product: Product, count = 3): Product[] {
 
 export const primaryStem = (variant: ProductVariant) =>
   (variant.images.find((i) => i.role === 'primary') ?? variant.images[0])?.stem;
+
+const SKU_INDEX = new Map(PRODUCTS.flatMap((p) => p.variants.map((v) => [v.sku, { product: p, variant: v }] as const)));
+export const getVariantBySku = (sku: string) => SKU_INDEX.get(sku);

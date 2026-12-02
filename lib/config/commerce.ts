@@ -24,3 +24,4 @@ export const CURRENCY_DISPLAY: 'code' | 'symbol' = 'code';
 export const MAX_LINE_QUANTITY = 99;
 export const BAG_STORAGE_KEY = 'fauzey.bag.v1';
 export const LAST_ORDER_STORAGE_KEY = 'fauzey.lastOrderRequest.v1';
+export const FAVOURITES_STORAGE_KEY = 'fauzey.favourites.v1';

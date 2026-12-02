@@ -1,17 +1,20 @@
 'use client';
-import { Menu, Search, ShoppingBag } from 'lucide-react';
+import { Heart, Menu, Search, ShoppingBag } from 'lucide-react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useEffect, useRef, useState } from 'react';
 import { Logo } from '@/components/brand/Logo';
 import { SearchDialog } from '@/components/navigation/SearchDialog';
 import { useBag } from '@/components/providers/BagProvider';
+import { useFavourites } from '@/components/providers/FavouritesProvider';
 import { Drawer } from '@/components/ui/Drawer';
 import { NAV_ITEMS, SITE } from '@/lib/config/site';
 
 export function Header() {
   const pathname = usePathname();
   const { summary, hydrated, openBag } = useBag();
+  const fav = useFavourites();
+  const favCount = fav.hydrated ? fav.slugs.length : 0;
   const [menuOpen, setMenuOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
   const [hidden, setHidden] = useState(false);
@@ -51,6 +54,10 @@ export function Header() {
           <div className="flex items-center justify-end gap-1">
             <Link href="/contact/" className="link-underline mr-4 hidden text-[0.8rem] font-medium uppercase tracking-[0.16em] text-snow xl:inline-block">Contact</Link>
             <button type="button" className={iconBtn} aria-label="Search" onClick={() => setSearchOpen(true)}><Search aria-hidden className="h-5 w-5" /></button>
+            <Link href="/favourites/" className={`${iconBtn} hidden sm:grid`} aria-label={`Favourites, ${favCount} saved`}>
+              <Heart aria-hidden className="h-5 w-5" />
+              {favCount > 0 && <span aria-hidden className="absolute right-0.5 top-1 grid h-5 min-w-5 place-items-center bg-butter px-1 text-[0.68rem] font-bold text-espresso">{favCount}</span>}
+            </Link>
             <button type="button" className={`${iconBtn} -mr-2 sm:mr-0`} aria-label={`Open bag, ${count} ${count === 1 ? 'item' : 'items'}`} onClick={openBag}>
               <ShoppingBag aria-hidden className="h-5 w-5" />
               {count > 0 && <span aria-hidden className="absolute right-0.5 top-1 grid h-5 min-w-5 place-items-center bg-butter px-1 text-[0.68rem] font-bold text-espresso">{count}</span>}
@@ -63,7 +70,7 @@ export function Header() {
         <div className="flex h-full flex-col px-7 pb-8 pt-20">
           <nav aria-label="Mobile primary">
             <ul className="space-y-1">
-              {[...NAV_ITEMS, { label: 'Contact', href: '/contact/' }].map((n) => (
+              {[...NAV_ITEMS, { label: 'Favourites', href: '/favourites/' }, { label: 'Contact', href: '/contact/' }].map((n) => (
                 <li key={n.href}><Link href={n.href} onClick={() => setMenuOpen(false)} aria-current={isActive(n.href) ? 'page' : undefined} className="block py-2 font-serif text-4xl text-espresso hover:text-chestnut">{n.label}</Link></li>
               ))}
             </ul>

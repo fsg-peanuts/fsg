@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { PeanutMark } from '@/components/brand/PeanutMark';
+import { InstallAppButton } from '@/components/pwa/InstallAppButton';
 import { CATEGORIES } from '@/lib/data/categories';
 import { SITE, whatsappLink } from '@/lib/config/site';
 
@@ -13,6 +14,7 @@ export function Footer() {
             <PeanutMark className="mb-6 h-9 w-[4.5rem] text-amber" />
             <p className="font-serif text-4xl leading-tight text-snow sm:text-5xl">The craft of the humble nut.</p>
             <p className="mt-6 max-w-sm text-[0.95rem] text-butter/90">A premium Ghanaian peanut and peanut-butter house, from {SITE.location}.</p>
+            <div className="mt-6"><InstallAppButton /></div>
           </div>
           <nav aria-label="Footer shop" className="lg:col-span-2 lg:col-start-7">
             <h2 className="mb-4 font-sans text-sm font-semibold uppercase tracking-label text-almond">Shop</h2>
@@ -24,7 +26,7 @@ export function Footer() {
           <nav aria-label="Footer explore" className="lg:col-span-2">
             <h2 className="mb-4 font-sans text-sm font-semibold uppercase tracking-label text-almond">Explore</h2>
             <ul className="space-y-2.5 text-[0.95rem]">
-              {[['Peanut Atelier', '/atelier/'], ['Our Story', '/story/'], ['Gifts', '/gifts/'], ['Build Your Box', '/gifts/build-your-box/'], ['Corporate gifting', '/gifts/corporate/'], ['Journal', '/journal/'], ['Shopping bag', '/bag/']].map(([l, h]) => (
+              {[['Peanut Atelier', '/atelier/'], ['Our Story', '/story/'], ['Gifts', '/gifts/'], ['Build Your Box', '/gifts/build-your-box/'], ['Corporate gifting', '/gifts/corporate/'], ['Journal', '/journal/'], ['Favourites', '/favourites/'], ['Shopping bag', '/bag/']].map(([l, h]) => (
                 <li key={h}><Link className={link} href={h}>{l}</Link></li>
               ))}
             </ul>

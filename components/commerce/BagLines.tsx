@@ -15,7 +15,7 @@ export function BagLines({ onNavigate }: { onNavigate?: () => void }) {
       {summary.lines.map((l) => (
         <li key={l.variantId} className="grid grid-cols-[5rem_1fr] gap-4 py-5">
           <Link href={`/products/${l.product.slug}/`} onClick={onNavigate} tabIndex={-1} aria-hidden="true">
-            <ProductImage stem={primaryStem(l.variant)} alt="" name={l.product.name} ratio="1 / 1" zoom={false} className="border border-rule" />
+            <ProductImage stem={primaryStem(l.variant)} alt="" name={l.product.name} ratio="1 / 1" zoom={false} compact className="border border-rule" />
           </Link>
           <div className="min-w-0">
             <div className="flex items-start justify-between gap-3">

@@ -5,6 +5,7 @@ A premium Ghanaian peanut and peanut-butter house, as a fast, accessible, fully 
 
 - **Stack:** Next.js 15 (App Router, static export), React 19, TypeScript, Tailwind CSS 3, Framer Motion, Lucide.
 - **Hosting:** GitHub Pages only. Live URL: `https://GITHUB_USERNAME.github.io/fauzey-peanut/`
+- **Phone-ready:** installable, works offline for browsing and the bag, WhatsApp ordering, favourites, shareable gift boxes.
 - **Checkout:** a clearly labelled *demonstration*. No payment is taken and no order is stored. See [docs/FEATURE_STATUS.md](docs/FEATURE_STATUS.md).
 
 ## Quick start
@@ -19,7 +20,7 @@ npm run dev          # http://localhost:3000  (no base path in dev)
 | Command | What it does |
 |---|---|
 | `npm run dev` | Local development server |
-| `npm run build` | Scans images, builds the static site into `out/` (base path `/fauzey-peanut`) |
+| `npm run build` | Scans images, builds the static site into `out/` (base path `/fauzey-peanut`), then writes the offline service worker |
 | `npm run preview` | Serves `out/` exactly as GitHub Pages does, at `http://localhost:4173/fauzey-peanut/` |
 | `npm run typecheck` / `lint` / `test` | TypeScript, ESLint, unit tests (Vitest) |
 | `npm run scan:images` | Detects which product photographs exist in `public/images/products/` |
@@ -43,6 +44,7 @@ Full steps and exact Git commands: **[docs/DEPLOYMENT.md](docs/DEPLOYMENT.md)**.
 - [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md): structure, static-export constraints, adapters, future backend
 - [docs/PRODUCT_DATA.md](docs/PRODUCT_DATA.md): how to edit products, sizes, prices and label data; assumptions to confirm
 - [docs/IMAGES.md](docs/IMAGES.md): the image manifest, filename rules, and the report-before-move workflow
+- [docs/PWA.md](docs/PWA.md): installable site and offline behaviour
 - [docs/FEATURE_STATUS.md](docs/FEATURE_STATUS.md): what works locally, what is static, what needs a backend
 
 ## Project layout

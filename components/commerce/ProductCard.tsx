@@ -2,6 +2,8 @@
 import Link from 'next/link';
 import { useState } from 'react';
 import { AddToBagButton } from '@/components/commerce/AddToBagButton';
+import { AllergenChip } from '@/components/commerce/AllergenNotice';
+import { FavouriteButton } from '@/components/commerce/FavouriteButton';
 import { Price } from '@/components/commerce/Price';
 import { ProductImage } from '@/components/commerce/ProductImage';
 import { primaryStem } from '@/lib/data/catalogue';
@@ -14,12 +16,16 @@ export function ProductCard({ product, ratio = '4 / 5', priority = false, headin
   const href = `/products/${product.slug}/`;
   return (
     <article className="group flex flex-col">
-      <Link href={href} className="block" tabIndex={-1} aria-hidden="true">
-        <ProductImage stem={primaryStem(variant)} alt={`${product.name}, ${variant.sizeLabel}`} name={product.name} sizeLabel={variant.sizeLabel} ratio={ratio} priority={priority} className="border border-rule" />
-      </Link>
+      <div className="relative">
+        <Link href={href} className="block" tabIndex={-1} aria-hidden="true">
+          <ProductImage stem={primaryStem(variant)} alt={`${product.name}, ${variant.sizeLabel}`} name={product.name} sizeLabel={variant.sizeLabel} ratio={ratio} priority={priority} className="border border-rule" />
+        </Link>
+        <FavouriteButton slug={product.slug} name={product.name} />
+      </div>
       <div className="mt-4 flex-1">
         <Heading className="font-serif text-[1.55rem] leading-tight"><Link href={href} className="link-underline">{product.name}</Link></Heading>
         <p className="mt-1 text-sm text-muted">{product.tagline}</p>
+        <AllergenChip productCode={product.code} />
         <p className="mt-2"><Price amount={variant.price} /></p>
       </div>
       <div className="mt-4 flex items-stretch gap-2">

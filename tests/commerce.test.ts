@@ -136,3 +136,68 @@ describe('payments & orders', () => {
     expect(canTransition('CANCELLED', 'PAID')).toBe(false);
   });
 });
+
+import { allergenInfo } from '@/lib/config/allergens';
+describe('allergen information', () => {
+  it('states peanuts for every product and never invents pack wording', () => {
+    for (const p of PRODUCTS) {
+      const a = allergenInfo(p.code);
+      expect(a.headline.toLowerCase()).toContain('peanut');
+      expect(a.advice.toLowerCase()).toContain('check the pack');
+      expect(a.packWording).toBeUndefined();
+    }
+  });
+});
+
+import { sanitizeFavourites, toggleFavourite } from '@/lib/commerce/favourites';
+import { getVariantBySku } from '@/lib/data/catalogue';
+import { planReorder } from '@/lib/reorder';
+describe('favourites', () => {
+  it('toggles and sanitises', () => {
+    expect(toggleFavourite([], 'peanut-butter')).toEqual(['peanut-butter']);
+    expect(toggleFavourite(['peanut-butter'], 'peanut-butter')).toEqual([]);
+    const valid = new Set(PRODUCTS.map((p) => p.slug));
+    expect(sanitizeFavourites(['peanut-butter', 'peanut-butter', 'ghost', 5, null], valid)).toEqual(['peanut-butter']);
+    expect(sanitizeFavourites('nonsense', valid)).toEqual([]);
+  });
+});
+describe('order again', () => {
+  const items = [
+    { sku: 'FZY-PB-500G', productName: "Fauzey's Peanut Butter", sizeLabel: '500g', quantity: 2, unitPrice: 99 },
+    { sku: 'FZY-PB-500G', productName: "Fauzey's Peanut Butter", sizeLabel: '500g', quantity: 1, unitPrice: 99 },
+    { sku: 'FZY-XX-1KG', productName: 'Retired product', sizeLabel: '1kg', quantity: 1, unitPrice: null },
+  ];
+  it('merges lines, skips unknown SKUs, and never reuses old prices', () => {
+    const plan = planReorder(items, getVariantBySku);
+    expect(plan.adds).toHaveLength(1);
+    expect(plan.adds[0]).toMatchObject({ variantId: 'PB-500', quantity: 3 });
+    expect(plan.skipped).toEqual(['Retired product (1kg)']);
+    expect(JSON.stringify(plan)).not.toContain('99');
+  });
+});
+
+import { BOX_SIZES, decodeBox, encodeBox } from '@/lib/commerce/box-share';
+describe('shareable box links', () => {
+  const allowed = new Set(['PB-250', 'CP-500', 'RSP-100']);
+  const q = (s: string) => new URLSearchParams(s);
+  it('round-trips a box', () => {
+    const slots = ['PB-250', 'CP-500', 'PB-250'];
+    const encoded = encodeBox(5, slots);
+    expect(encoded).toBe('box=5&items=PB-250.2_CP-500.1');
+    const back = decodeBox(q(encoded), allowed)!;
+    expect(back.size).toBe(5);
+    expect([...back.slots].sort()).toEqual([...slots].sort());
+    expect(back.dropped).toBe(0);
+  });
+  it('treats links as untrusted', () => {
+    expect(decodeBox(q(''), allowed)).toBeNull();
+    expect(decodeBox(q('items=EVIL.3'), allowed)).toBeNull();
+    const d = decodeBox(q('box=3&items=PB-250.2_EVIL.5_CP-500.9'), allowed)!;
+    expect(d.slots).toHaveLength(3);
+    expect(d.slots.every((s) => allowed.has(s))).toBe(true);
+    expect(d.dropped).toBeGreaterThan(0);
+    expect(decodeBox(q('box=99&items=PB-250.4'), allowed)!.size).toBe(5);
+    expect(BOX_SIZES).toContain(decodeBox(q('items=PB-250.1'), allowed)!.size);
+    expect(decodeBox(q('items=' + 'PB-250.1_'.repeat(100)), allowed)).toBeNull();
+  });
+});

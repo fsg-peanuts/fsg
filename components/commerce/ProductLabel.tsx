@@ -1,3 +1,4 @@
+import { allergenInfo } from '@/lib/config/allergens';
 import { SITE } from '@/lib/config/site';
 import type { LabelInfo } from '@/lib/domain/types';
 
@@ -7,7 +8,8 @@ export interface BatchInfo { manufacturingDate?: string; expiryDate?: string; ba
  * Reusable product-label information. Every field is dynamic and optional. Nothing is fabricated:
  * dates and batch numbers are "Variable" (printed on each pack) unless real values are passed in.
  */
-export function ProductLabel({ label, netWeight, batch, productName }: { label: LabelInfo; netWeight: string; batch?: BatchInfo; productName: string }) {
+export function ProductLabel({ label, netWeight, batch, productName, productCode }: { label: LabelInfo; netWeight: string; batch?: BatchInfo; productName: string; productCode: string }) {
+  const allergen = allergenInfo(productCode);
   const hasDetails = Boolean(label.ingredients || label.manufacturer || label.fdaReference || label.storage);
   const rows: [string, string | undefined][] = [
     ['Net weight', netWeight],
@@ -19,6 +21,7 @@ export function ProductLabel({ label, netWeight, batch, productName }: { label: 
     ['Location', label.location],
     ['Registration / reference', label.registration],
     ['FDA reference', label.fdaReference],
+    ['Allergen information', [allergen.headline, allergen.packWording].filter(Boolean).join(' ')],
     ['Storage', label.storage],
     ['Brand handle', label.brandHandle],
     ['Email', label.email],
