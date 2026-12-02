@@ -15,4 +15,7 @@
  *
  * SKUs follow the pattern FZY-<CODE>-<SIZE>, e.g. FZY-PB-500G, FZY-RSP-1KG.
  */
-export const PRICES_GHS: Record<string, number> = {};
+export const PRICES_GHS: Record<string, number> = {
+    'FZY-PB-500G': 55,
+    'FZY-CP-250G': 30,
+};
