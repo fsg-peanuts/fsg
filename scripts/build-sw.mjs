@@ -13,7 +13,12 @@ const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const out = join(root, 'out');
 if (!existsSync(out)) { console.error('build-sw: out/ not found. Run `next build` first.'); process.exit(1); }
 
-const BASE = (process.env.NEXT_PUBLIC_BASE_PATH ?? (process.env.NODE_ENV === 'production' || existsSync(join(out, '_next')) ? '/fauzey-peanut' : '')).replace(/\/$/, '');
+// Read the real base path from the exported HTML (e.g. "/fsg", "/fauzey-peanut", or "" on a custom domain)
+// instead of guessing it from environment variables, which differ between local builds and CI.
+const indexHtml = readFileSync(join(out, 'index.html'), 'utf8');
+const detected = /(?:href|src)="([^"]*)\/_next\/static\//.exec(indexHtml);
+if (!detected) { console.error('build-sw: could not find /_next/static/ in out/index.html; is this a Next.js export?'); process.exit(1); }
+const BASE = detected[1].replace(/\/$/, '');
 const walk = (d) => readdirSync(d).flatMap((n) => { const p = join(d, n); return statSync(p).isDirectory() ? walk(p) : [p]; });
 
 const htmlFiles = walk(out).filter((f) => f.endsWith('.html') && !f.endsWith('404.html'));
